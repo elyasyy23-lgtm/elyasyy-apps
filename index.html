@@ -55,6 +55,14 @@
     .hub-meta{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted)}
     .hub-meta span{padding:4px 9px;border-radius:999px;border:1px solid var(--line)}
     .hub-actions{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:auto}
+    .dl-stats{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);line-height:1}
+    .dl-stats svg{width:14px;height:14px;flex:0 0 14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .dl-stats strong{color:var(--txt);font-weight:700;font-variant-numeric:tabular-nums}
+    .dl-stats-label{color:var(--muted)}
+    .hub-total{margin:0 0 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border:1px solid var(--line);background:rgba(18,26,34,.72);border-radius:14px;color:var(--muted);font-size:14px}
+    .hub-total .dl-stats{font-size:14px}
+    .hub-total .dl-stats svg{width:16px;height:16px;flex-basis:16px}
+    .hub-total-note{font-size:12px;color:var(--muted);opacity:.9}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:12px;text-decoration:none;font-weight:700;font-size:14px;border:1px solid transparent;cursor:pointer}
     .btn-primary{background:var(--accent);color:#07130f}
     .btn-ghost{background:transparent;border-color:var(--line);color:var(--txt)}
@@ -83,6 +91,14 @@
       <section class="hero">
         <h1 data-i18n="hub.title">اپلیکیشن‌های ما</h1>
         <p data-i18n="hub.sub">رایگان، بدون تبلیغ و عمدتاً آفلاین — ساختهٔ همین سازنده.</p>
+        <div class="hub-total" aria-live="polite">
+          <span class="dl-stats" title="Download starts">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0l4-4m-4 4l-4-4M4 17v2h16v-2"/></svg>
+            <strong data-download-total>—</strong>
+            <span class="dl-stats-label" data-i18n="stats.total">مجموع شروع دانلودها</span>
+          </span>
+          <span class="hub-total-note" data-i18n="stats.note">شمارش واقعی شروع دانلود</span>
+        </div>
         <label class="search">
           <span data-i18n="hub.search.aria">جستجوی برنامه</span>
           <input id="app-search" type="search" placeholder="جستجوی برنامه…" data-i18n-placeholder="hub.search.placeholder">
@@ -110,9 +126,10 @@
               <span data-i18n="tav.v">نسخهٔ ۱.۴.۲۷</span>
               <span data-i18n="tav.size">۳۵ مگابایت</span>
               <span data-i18n="tav.os">اندروید ۷+</span>
+              <span class="dl-stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0l4-4m-4 4l-4-4M4 17v2h16v-2"/></svg><strong data-download-count="tavakkol">—</strong></span>
             </div>
             <div class="hub-actions">
-              <a class="btn btn-primary" href="Tavakkol-release.apk" data-repo="elyasyy23-lgtm/FocusBlocker" download="Tavakkol-release.apk">
+              <a class="btn btn-primary" data-app="tavakkol" data-apk="Tavakkol-release.apk" href="Tavakkol-release.apk" data-repo="elyasyy23-lgtm/FocusBlocker" download="Tavakkol-release.apk">
                 <span data-i18n="apps.download">دانلود</span>
               </a>
               <a class="btn btn-ghost" href="tavakkol.html">
@@ -135,9 +152,10 @@
               <span data-i18n="khushu.v">نسخهٔ ۱.۷.۲</span>
               <span data-i18n="khushu.size">۳۵ مگابایت</span>
               <span data-i18n="khushu.os">اندروید ۷+</span>
+              <span class="dl-stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0l4-4m-4 4l-4-4M4 17v2h16v-2"/></svg><strong data-download-count="rakaatcounter">—</strong></span>
             </div>
             <div class="hub-actions">
-              <a class="btn btn-primary" href="RakaatCounter-release.apk" data-repo="elyasyy23-lgtm/RakaatCounter" download="RakaatCounter-release.apk">
+              <a class="btn btn-primary" data-app="rakaatcounter" data-apk="RakaatCounter-release.apk" href="RakaatCounter-release.apk" data-repo="elyasyy23-lgtm/RakaatCounter" download="RakaatCounter-release.apk">
                 <span data-i18n="apps.download">دانلود</span>
               </a>
               <a class="btn btn-ghost" href="rakaatcounter.html">
@@ -160,9 +178,10 @@
               <span data-i18n="hesab.v">نسخهٔ ۱.۵.۰</span>
               <span data-i18n="hesab.size">۴۷ مگابایت</span>
               <span data-i18n="hesab.os">اندروید ۷+</span>
+              <span class="dl-stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0l4-4m-4 4l-4-4M4 17v2h16v-2"/></svg><strong data-download-count="hesabyar">—</strong></span>
             </div>
             <div class="hub-actions">
-              <a class="btn btn-primary" href="HesabYar-release.apk" data-repo="elyasyy23-lgtm/ContactsApp" download="HesabYar-release.apk">
+              <a class="btn btn-primary" data-app="hesabyar" data-apk="HesabYar-release.apk" href="HesabYar-release.apk" data-repo="elyasyy23-lgtm/ContactsApp" download="HesabYar-release.apk">
                 <span data-i18n="apps.download">دانلود</span>
               </a>
               <a class="btn btn-ghost" href="contactsapp.html">
@@ -185,9 +204,10 @@
               <span data-i18n="hayat.v">نسخهٔ ۱.۱.۰</span>
               <span data-i18n="hayat.size">۳۸ مگابایت</span>
               <span data-i18n="hayat.os">اندروید ۷+</span>
+              <span class="dl-stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0l4-4m-4 4l-4-4M4 17v2h16v-2"/></svg><strong data-download-count="hayat">—</strong></span>
             </div>
             <div class="hub-actions">
-              <a class="btn btn-primary" href="Hayat-release.apk" data-repo="elyasyy23-lgtm/HayatAlSahabah" download="Hayat-release.apk">
+              <a class="btn btn-primary" data-app="hayat" data-apk="Hayat-release.apk" href="Hayat-release.apk" data-repo="elyasyy23-lgtm/HayatAlSahabah" download="Hayat-release.apk">
                 <span data-i18n="apps.download">دانلود</span>
               </a>
               <a class="btn btn-ghost" href="hayatsahabah.html">
@@ -225,6 +245,9 @@
       'hub.brand': 'elyasyy-apps',
       'hub.title': 'Our apps',
       'hub.sub': 'Free, ad-free and mostly offline — built by the same developer.',
+      'stats.total': 'Total download starts',
+      'stats.note': 'Real download-start count',
+      'stats.downloads': 'downloads',
       'hub.search.aria': 'Search apps',
       'hub.search.placeholder': 'Search apps…',
       'hub.apps.title': 'All apps',
@@ -371,5 +394,6 @@
   </script>
 
   <script src="assets/apk-links.js"></script>
+  <script src="assets/download-stats.js"></script>
 </body>
 </html>

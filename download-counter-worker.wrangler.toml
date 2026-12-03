@@ -1,0 +1,7 @@
+name = "elyasyy-download-counter"
+main = "download-counter-worker.js"
+compatibility_date = "2026-05-01"
+
+[[kv_namespaces]]
+binding = "DOWNLOAD_COUNTS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"

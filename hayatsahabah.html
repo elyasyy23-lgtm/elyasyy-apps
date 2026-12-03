@@ -130,12 +130,13 @@
           <span data-i18n="app.verify">فایل تأییدشده · هش SHA-256 در جدول فنی</span>
         </a>
         <div class="apphero-actions">
-          <a class="cta cta-app" id="hayat-cta" href="Hayat-release.apk" data-repo="elyasyy23-lgtm/HayatAlSahabah" download="Hayat-release.apk">
+          <a class="cta cta-app" id="hayat-cta" data-app="hayat" data-apk="Hayat-release.apk" href="Hayat-release.apk" data-repo="elyasyy23-lgtm/HayatAlSahabah" download="Hayat-release.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/>
             </svg>
             <span data-i18n="app.cta">دانلود APK — ۳۸ مگابایت</span>
           </a>
+            <span class="dl-stats dl-total" style="margin-inline-start:8px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0l4-4m-4 4l-4-4M4 17v2h16v-2"/></svg><strong data-download-count="hayat">—</strong><span class="dl-stats-label" data-i18n="stats.downloads">دانلود</span></span>
           <p class="meta appmeta">
             <span data-i18n="app.version">نسخهٔ <b>۱.۱.۰</b></span>
             <span data-i18n="app.size">حجم <b>۳۸ مگابایت</b></span>
@@ -384,7 +385,7 @@
         <h2 data-i18n="band.title">آمادهٔ مطالعهٔ جلد اول؟</h2>
         <p data-i18n="band.sub">رایگان است، تبلیغ ندارد و کامل آفلاین کار می‌کند.</p>
       </div>
-      <a class="cta cta-app" href="Hayat-release.apk" data-repo="elyasyy23-lgtm/HayatAlSahabah" download="Hayat-release.apk">
+      <a class="cta cta-app" data-app="hayat" data-apk="Hayat-release.apk" href="Hayat-release.apk" data-repo="elyasyy23-lgtm/HayatAlSahabah" download="Hayat-release.apk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/>
         </svg>
@@ -415,7 +416,7 @@
       <b data-i18n="sticky.name">حیات صحابه</b>
       <small data-i18n="sticky.meta">نسخهٔ ۱.۱.۰ · ۳۸ مگابایت</small>
     </span>
-    <a class="cta cta-app" href="Hayat-release.apk" data-repo="elyasyy23-lgtm/HayatAlSahabah" download="Hayat-release.apk">
+    <a class="cta cta-app" data-app="hayat" data-apk="Hayat-release.apk" href="Hayat-release.apk" data-repo="elyasyy23-lgtm/HayatAlSahabah" download="Hayat-release.apk">
       <span data-i18n="sticky.cta">دانلود APK</span>
     </a>
   </div>
@@ -424,6 +425,9 @@
 
 <script>
   window.I18N_EN = {
+      'stats.total': 'Total download starts',
+      'stats.note': 'Real download-start count',
+      'stats.downloads': 'downloads',
     'meta.title': `Hayat Sahabah | Volume 1, complete and offline, for Android`,
     'meta.description': `Hayat Sahabah is a free, fully offline Android app: the complete text of Hayat al-Sahabah Volume 1 with a structural table of contents, search, bookmarks, footnotes and resume-where-you-left. No ads, no internet.`,
     'meta.siteName': `Tavakkol`,

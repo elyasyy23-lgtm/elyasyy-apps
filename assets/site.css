@@ -777,3 +777,11 @@
     .stickydl{animation:none}
     .simcard:hover{transform:none}
   }
+
+/* Download counter (real download-start metric) */
+.dl-stats{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);line-height:1}
+.dl-stats svg{width:14px;height:14px;flex:0 0 14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.dl-stats strong{color:var(--text,#e9eef3);font-weight:700;font-variant-numeric:tabular-nums}
+.dl-stats-label{color:var(--muted)}
+.dl-total{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line,rgba(255,255,255,.12));border-radius:999px;background:rgba(255,255,255,.03);font-size:13px;color:var(--muted)}
+.dl-total strong{color:var(--text,#e9eef3);font-variant-numeric:tabular-nums}

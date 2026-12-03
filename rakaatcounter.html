@@ -130,12 +130,13 @@
           <span data-i18n="app.verify">فایل تأییدشده · هش SHA-256 در جدول فنی</span>
         </a>
         <div class="apphero-actions">
-          <a class="cta cta-app" id="rakaat-cta" href="RakaatCounter-release.apk" data-repo="elyasyy23-lgtm/RakaatCounter" download="RakaatCounter-release.apk">
+          <a class="cta cta-app" id="rakaat-cta" data-app="rakaatcounter" data-apk="RakaatCounter-release.apk" href="RakaatCounter-release.apk" data-repo="elyasyy23-lgtm/RakaatCounter" download="RakaatCounter-release.apk">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/>
             </svg>
             <span data-i18n="app.cta">دانلود APK — ۳۷ مگابایت</span>
           </a>
+            <span class="dl-stats dl-total" style="margin-inline-start:8px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10m0 0l4-4m-4 4l-4-4M4 17v2h16v-2"/></svg><strong data-download-count="rakaatcounter">—</strong><span class="dl-stats-label" data-i18n="stats.downloads">دانلود</span></span>
           <p class="meta appmeta">
             <span data-i18n="app.version">نسخهٔ <b>۱.۷.۲</b></span>
             <span data-i18n="app.size">حجم <b>۳۷ مگابایت</b></span>
@@ -368,7 +369,7 @@
         <h2 data-i18n="band.title">آمادهٔ شمردن رکعت‌ها بدون استرس؟</h2>
         <p data-i18n="band.sub">رایگان است، تبلیغ ندارد و روی گوشی خودت اجرا می‌شود.</p>
       </div>
-      <a class="cta cta-app" href="RakaatCounter-release.apk" data-repo="elyasyy23-lgtm/RakaatCounter" download="RakaatCounter-release.apk">
+      <a class="cta cta-app" data-app="rakaatcounter" data-apk="RakaatCounter-release.apk" href="RakaatCounter-release.apk" data-repo="elyasyy23-lgtm/RakaatCounter" download="RakaatCounter-release.apk">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/>
         </svg>
@@ -399,7 +400,7 @@
       <b data-i18n="sticky.name">خشوع</b>
       <small data-i18n="sticky.meta">نسخهٔ ۱.۷.۲ · ۳۷ مگابایت</small>
     </span>
-    <a class="cta cta-app" href="RakaatCounter-release.apk" data-repo="elyasyy23-lgtm/RakaatCounter" download="RakaatCounter-release.apk">
+    <a class="cta cta-app" data-app="rakaatcounter" data-apk="RakaatCounter-release.apk" href="RakaatCounter-release.apk" data-repo="elyasyy23-lgtm/RakaatCounter" download="RakaatCounter-release.apk">
       <span data-i18n="sticky.cta">دانلود APK</span>
     </a>
   </div>
@@ -408,6 +409,9 @@
 
 <script>
   window.I18N_EN = {
+      'stats.total': 'Total download starts',
+      'stats.note': 'Real download-start count',
+      'stats.downloads': 'downloads',
     'meta.title': `Khushu | Automatic rak'ah and prostration counter for Android`,
     'meta.description': `Khushu is a free Android app that recognises each prostration from the room light and counts your prayer rak'ahs by itself. No ads, no internet.`,
     'meta.siteName': `Tavakkol`,
