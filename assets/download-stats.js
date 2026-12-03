@@ -77,6 +77,8 @@
 
   async function loadCounts() {
     if (!configured(COUNTER_API)) { renderUnavailable(); return; }
+    var settled = false;
+    var timer = setTimeout(function () { if (!settled) renderUnavailable(); }, 8000);
     try {
       var res = await fetch(COUNTER_API.replace(/\/$/, '') + '/counts', { headers: { 'Accept': 'application/json' }, cache: 'no-store' });
       if (!res.ok) throw new Error('bad status');
@@ -84,12 +86,16 @@
       renderCounts(data);
     } catch (e) {
       renderUnavailable();
+    } finally {
+      settled = true;
+      clearTimeout(timer);
     }
   }
 
   function init() {
     markLinks();
     loadCounts();
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) loadCounts(); });
     document.addEventListener('tavakkol:lang', function () { loadCounts(); });
     document.addEventListener('elyasyy:lang', function () { loadCounts(); });
   }
