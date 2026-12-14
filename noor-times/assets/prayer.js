@@ -1,0 +1,116 @@
+// NOOR TIMES — Sunni prayer-time engine and calendar helpers (no dependencies).
+// All times are Asia/Tehran local minutes; angles in degrees.
+
+export const CITIES = [
+  { id: 'tehran', fa: 'تهران', lat: 35.6892, lon: 51.3890, province: 'تهران' },
+  { id: 'mashhad', fa: 'مشهد', lat: 36.2972, lon: 59.6067, province: 'خراسان رضوی' },
+  { id: 'isfahan', fa: 'اصفهان', lat: 32.6572, lon: 51.6771, province: 'اصفهان' },
+  { id: 'karaj', fa: 'کرج', lat: 35.8320, lon: 50.9924, province: 'البرز' },
+  { id: 'tabriz', fa: 'تبریز', lat: 38.0800, lon: 46.2919, province: 'آذربایجان شرقی' },
+  { id: 'shiraz', fa: 'شیراز', lat: 29.5918, lon: 52.5837, province: 'فارس' },
+  { id: 'ahvaz', fa: 'اهواز', lat: 31.3183, lon: 48.6706, province: 'خوزستان' },
+  { id: 'qom', fa: 'قم', lat: 34.6416, lon: 50.8746, province: 'قم' },
+  { id: 'kermanshah', fa: 'کرمانشاه', lat: 34.3142, lon: 47.0650, province: 'کرمانشاه' },
+  { id: 'urmia', fa: 'ارومیه', lat: 37.5527, lon: 45.0761, province: 'آذربایجان غربی' },
+  { id: 'rasht', fa: 'رشت', lat: 37.2805, lon: 49.5832, province: 'گیلان' },
+  { id: 'zahedan', fa: 'زاهدان', lat: 29.4963, lon: 60.8629, province: 'سیستان و بلوچستان' },
+  { id: 'kerman', fa: 'کرمان', lat: 30.2839, lon: 57.0833, province: 'کرمان' },
+  { id: 'arake', fa: 'اراک', lat: 34.0918, lon: 49.6892, province: 'مرکزی' },
+  { id: 'hamadan', fa: 'همدان', lat: 34.7992, lon: 48.5147, province: 'همدان' },
+  { id: 'yazd', fa: 'یزد', lat: 31.8974, lon: 54.1359, province: 'یزد' },
+  { id: 'sanandaj', fa: 'سنندج', lat: 35.3142, lon: 46.9968, province: 'کردستان' },
+  { id: 'khorramabad', fa: 'خرم آباد', lat: 33.4873, lon: 48.3558, province: 'لرستان' },
+  { id: 'gorgan', fa: 'گرگان', lat: 36.8444, lon: 54.4389, province: 'گلستان' },
+  { id: 'sari', fa: 'ساری', lat: 36.5635, lon: 53.0600, province: 'مازندران' },
+  { id: 'semnan', fa: 'سمنان', lat: 35.5729, lon: 53.3960, province: 'سمنان' },
+  { id: 'bandarabbas', fa: 'بندرعباس', lat: 27.1832, lon: 56.2779, province: 'هرمزگان' },
+  { id: 'zanjan', fa: 'زنجان', lat: 36.6737, lon: 48.4788, province: 'زنجان' },
+  { id: 'qazvin', fa: 'قزوین', lat: 36.2684, lon: 50.0041, province: 'قزوین' },
+  { id: 'ardabil', fa: 'اردبیل', lat: 38.2496, lon: 48.2933, province: 'اردبیل' },
+  { id: 'bojnurd', fa: 'بجنورد', lat: 37.4710, lon: 57.3273, province: 'خراسان شمالی' },
+  { id: 'birjand', fa: 'بیرجند', lat: 32.8663, lon: 59.2214, province: 'خراسان جنوبی' },
+  { id: 'shahrekord', fa: 'شهرکرد', lat: 32.3258, lon: 50.8653, province: 'چهارمحال و بختیاری' },
+  { id: 'yasuj', fa: 'یاسوج', lat: 30.6683, lon: 51.5876, province: 'کهگیلویه و بویراحمد' },
+  { id: 'bushehr', fa: 'بوشهر', lat: 28.9234, lon: 50.8365, province: 'بوشهر' },
+  { id: 'ilam', fa: 'ایلام', lat: 33.6374, lon: 46.4227, province: 'ایلام' },
+  { id: 'shahr-e-kord', fa: 'شهرکرد', lat: 32.3258, lon: 50.8653, province: 'چهارمحال و بختیاری' }
+];
+
+export const MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+export const WEEKDAYS = ['یکشنبه','دوشنبه','سه شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
+const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+
+export function faNum(value) {
+  return String(value).replace(/\d/g, d => FA_DIGITS[Number(d)]);
+}
+export function faTime(minutes) {
+  const m = Math.round(minutes) % 1440;
+  const h = Math.floor(m / 60), mm = m % 60;
+  return faNum(String(h).padStart(2, '0')) + ':' + faNum(String(mm).padStart(2, '0'));
+}
+export function latinTime(minutes) {
+  const m = Math.round(minutes) % 1440;
+  return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+}
+function jd(y, m, d) {
+  const a = Math.floor((14 - m) / 12), yy = y + 4800 - a, mm = m + 12 * a - 3;
+  return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+}
+function cosHA(angle, lat, decRad) {
+  const v = (Math.sin(rad(angle)) - Math.sin(rad(lat)) * Math.sin(decRad)) / (Math.cos(rad(lat)) * Math.cos(decRad));
+  return degrees(Math.acos(Math.max(-1, Math.min(1, v)))) * 4;
+}
+function rad(d) { return d * Math.PI / 180; }
+function degrees(r) { return r * 180 / Math.PI; }
+function mod360(v) { return ((v % 360) + 360) % 360; }
+
+// result: local minutes from midnight (Asia/Tehran, UTC+3:30, no DST).
+export function computeTimes(lat, lon, date, opts = {}) {
+  const fajrAngle = opts.fajrAngle ?? -18;
+  const ishaAngle = opts.ishaAngle ?? -17;
+  const maghribAngle = opts.maghribAngle ?? -2.6;
+  const asrFactor = opts.asrSchool === 'hanafi' ? 2 : 1;
+  const tz = 210;
+  const local = new Date(date.getTime() + tz * 60000);
+  const y = local.getUTCFullYear(), m = local.getUTCMonth() + 1, d = local.getUTCDate();
+  const n = jd(y, m, d) + (720 - tz) / 1440 - 2451545.0;
+  const L = mod360(280.460 + 0.9856474 * n);
+  const g = rad(mod360(357.528 + 0.9856003 * n));
+  const lambda = rad(mod360(L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)));
+  const eps = rad(23.439 - 0.0000004 * n);
+  const dec = Math.asin(Math.sin(eps) * Math.sin(lambda));
+  const ra = mod360(degrees(Math.atan2(Math.cos(eps) * Math.sin(lambda), Math.cos(lambda))));
+  const eq = 4 * ((mod360(L - ra + 540)) - 180);
+  const noon = 720 - 4 * lon - eq + tz;
+  const noonAlt = 90 - lat + degrees(dec); // dec is declination angle in radians
+  const noonShadow = 1 / Math.tan(rad(Math.max(1, Math.min(89, noonAlt))));
+  const asrAlt = degrees(Math.atan(1 / (asrFactor + noonShadow)));
+  return {
+    fajr: noon - cosHA(fajrAngle, lat, dec),
+    sunrise: noon - cosHA(-0.833, lat, dec),
+    dhuhr: noon,
+    asr: noon + cosHA(asrAlt, lat, dec),
+    maghrib: noon + cosHA(maghribAngle, lat, dec),
+    isha: noon + cosHA(ishaAngle, lat, dec)
+  };
+}
+
+const jalaliFmt = new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn', {
+  timeZone: 'Asia/Tehran', year: 'numeric', month: 'numeric', day: 'numeric'
+});
+export function toJalali(date) {
+  const parts = Object.fromEntries(jalaliFmt.formatToParts(date).filter(p => p.type !== 'literal').map(p => [p.type, Number(p.value)]));
+  return { year: parts.year, month: parts.month, day: parts.day };
+}
+export function jalaliMonthDays(jy, jm) {
+  // First six Jalali months are 31 days; approximate the start then scan both sides.
+  const base = Date.UTC(jy + 621, 2, 21) + (jm - 1) * 31 * 86400000;
+  const out = [];
+  for (let i = -5; i < 40; i++) {
+    const d = new Date(base + i * 86400000);
+    const j = toJalali(d);
+    if (j.year === jy && j.month === jm) out.push({ date: d, ...j });
+  }
+  return out;
+}
+export function findCity(id) { return CITIES.find(c => c.id === id) || CITIES[0]; }
