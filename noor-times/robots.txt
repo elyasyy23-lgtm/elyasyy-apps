@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Sitemap: https://elyasyy23-lgtm.github.io/elyasyy-apps/noor-times/sitemap.xml
