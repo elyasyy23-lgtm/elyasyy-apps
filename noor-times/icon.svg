@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NOOR Times">
+  <rect width="64" height="64" rx="14" fill="#0f3b30"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#f0d493" stroke-width="2.5"/>
+  <path d="M39 17a17 17 0 1 0 8 29A19 19 0 1 1 39 17z" fill="#f0d493"/>
+  <circle cx="43" cy="21" r="3" fill="#f0d493"/>
+</svg>
