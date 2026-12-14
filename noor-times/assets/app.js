@@ -1,0 +1,243 @@
+// NOOR TIMES — frontend behavior. All prayer math runs locally; API only for ads/dashboards.
+import { CITIES, MONTHS, WEEKDAYS, findCity, computeTimes, toJalali, jalaliMonthDays, faNum, faTime } from './prayer.js';
+
+const API = (window.NOOR_API || '').replace(/\/$/, '');
+const $ = (s, root = document) => root.querySelector(s);
+const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+const page = document.body.dataset.page || 'home';
+const state = {
+  city: localStorage.getItem('noor_city') || 'tehran',
+  asr: localStorage.getItem('noor_asr') || 'shafii',
+  token: localStorage.getItem('noor_token') || '',
+  admin: localStorage.getItem('noor_admin') || ''
+};
+const city = () => findCity(state.city);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function shell() {
+  const nav = [
+    ['', 'اوقات شرعی', 'home'], ['calendar.html', 'تقویم ماهانه', 'calendar'],
+    ['ads.html', 'تبلیغات', 'ads'], ['admin.html', 'مدیریت', 'admin']
+  ];
+  const active = { home: 'home', calendar: 'calendar', ads: 'ads', admin: 'admin' }[page];
+  $('#head').innerHTML = `<a class="skip" href="#main">پرش به محتوا</a>
+  <header class="site-head"><div class="head-in">
+    <a class="brand" href="index.html" aria-label="نور تایمز — صفحه اصلی">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#f0d493" stroke-width="2"/><path d="M30 11a15 15 0 1 0 7 25 17 17 0 1 1-7-25z" fill="#f0d493"/><circle cx="33" cy="16" r="2.2" fill="#f0d493"/></svg>
+      <span>نور تایمز<small>NOOR TIMES</small></span></a>
+    <nav class="main-nav" aria-label="ناوبری اصلی">${nav.map(([href, label, id]) => `<a href="${href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
+    <a class="head-cta" href="ads.html#buy">تبلیغ کنید</a>
+  </div></header>`;
+  $('#foot').innerHTML = `<footer class="site-foot"><div class="wrap"><div class="foot-grid">
+    <div><h3>نور تایمز</h3><p class="tiny">اوقات شرعی اهل سنت با دقت بالا، تقویم ماهانه و سامانه شفاف تبلیغات — طراحی شده برای ایران.</p></div>
+    <div><h3>پیوندها</h3><a href="index.html">اوقات امروز</a><a href="calendar.html">تقویم ماهانه</a><a href="ads.html">تبلیغات</a><a href="admin.html">پنل مدیریت</a></div>
+    <div><h3>روش محاسبه</h3><p class="tiny">MWL (فجر ۱۸°، عشاء ۱۷°) • عصر شافعی و حنفی • منطقه زمانی تهران (UTC+3:30)</p></div>
+  </div><div class="copy"><span>© ۱۴۰۵ نور تایمز — تمامی حقوق محفوظ است</span><span>طراحی مستقل — بدون استفاده از برند یا دارایی های دیگران</span></div></div></footer>`;
+}
+
+function cityPicker(target, onPick) {
+  target.innerHTML = `<h2>شهر خود را انتخاب کنید</h2>
+    <input class="city-search" id="citySearch" type="search" placeholder="جستجوی شهر..." aria-label="جستجوی شهر">
+    <div class="city-list" id="cityList">${CITIES.map(c => `<a href="#" data-id="${c.id}" class="${c.id === state.city ? 'active' : ''}">${c.fa}</a>`).join('')}</div>
+    <div class="selected-line">شهر فعلی: <b>${city().fa}</b></div>`;
+  const filter = () => {
+    const q = $('#citySearch').value.trim();
+    $$('#cityList a', target).forEach(a => {
+      const c = findCity(a.dataset.id);
+      a.hidden = q && !(c.fa.includes(q) || c.province.includes(q));
+    });
+  };
+  $('#citySearch', target).addEventListener('input', filter);
+  $$('#cityList a', target).forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    state.city = a.dataset.id; localStorage.setItem('noor_city', state.city);
+    onPick();
+  }));
+}
+
+const KEYS = [['fajr', 'اذان صبح'], ['sunrise', 'طلوع آفتاب'], ['dhuhr', 'اذان ظهر'], ['asr', 'اذان عصر'], ['maghrib', 'اذان مغرب'], ['isha', 'اذان عشاء']];
+function nextKey(times, nowMin) {
+  return KEYS.find(([k]) => times[k] > nowMin)?.[0] || 'fajr';
+}
+function renderTimes(times, nowMin) {
+  const next = nextKey(times, nowMin);
+  return KEYS.map(([k, label]) => `<article class="time-card ${k === next ? 'next' : ''}">
+    <div class="time-label">${label}${k === next ? '<span class="badge">بعدی</span>' : ''}</div>
+    <div class="time-value">${faTime(times[k])}</div></article>`).join('');
+}
+
+async function loadAd(slot, el) {
+  el.innerHTML = '<span>جایگاه تبلیغاتی — نور تایمز</span>';
+  if (!API) return;
+  try {
+    const r = await fetch(`${API}/v1/ad/${encodeURIComponent(slot)}?city=${encodeURIComponent(state.city)}`);
+    if (!r.ok) return;
+    const ad = await r.json();
+    if (!ad.image) return;
+    el.innerHTML = `<a href="${esc(ad.url)}" target="_blank" rel="noopener sponsored" data-ad="${esc(ad.id)}"><img src="${esc(ad.image)}" alt="${esc(ad.title)}" loading="lazy"></a>`;
+    fetch(`${API}/v1/events`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: ad.id, type: 'impression' }), keepalive: true }).catch(() => {});
+    $('a[data-ad]', el)?.addEventListener('click', () => fetch(`${API}/v1/events`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: ad.id, type: 'click' }), keepalive: true }).catch(() => {}));
+  } catch (_) { /* house ad stays */ }
+}
+
+function clockTick() {
+  const el = $('#liveClock'); if (!el) return;
+  const now = new Date();
+  el.textContent = faNum(new Intl.DateTimeFormat('fa-IR', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(now));
+}
+function countdown(times) {
+  const el = $('#countdown'); if (!el) return;
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now);
+  const nowMin = Number(parts.find(p => p.type === 'hour').value) * 60 + Number(parts.find(p => p.type === 'minute').value);
+  const targetMin = KEYS.map(([k]) => times[k]).find(v => v > nowMin) ?? times.fajr + 1440;
+  const left = ((targetMin - nowMin) % 1440 + 1440) % 1440;
+  const nextLabel = KEYS.find(([k]) => times[k] === (targetMin % 1440))?.[1] || 'اذان صبح';
+  el.innerHTML = `<span class="muted">تا ${nextLabel}</span><strong>${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}</strong>`;
+}
+
+function renderHome() {
+  const c = city();
+  const now = new Date();
+  const tomorrow = new Date(now.getTime() + 86400000);
+  const times = computeTimes(c.lat, c.lon, now, { asrSchool: state.asr });
+  const tomorrowTimes = computeTimes(c.lat, c.lon, tomorrow, { asrSchool: state.asr });
+  const j = toJalali(now);
+  const parts = new Intl.DateTimeFormat('fa-IR', { timeZone: 'Asia/Tehran', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+  $('#pageTitle').textContent = `اوقات شرعی اهل سنت ${c.fa}`;
+  $('#todayLine').textContent = `${parts} — وقت محلی ${c.fa}`;
+  $('#todayTimes').innerHTML = renderTimes(times, 0);
+  $('#tomorrowTimes').innerHTML = renderTimes(tomorrowTimes, 0);
+  $('#monthTeaser').innerHTML = `<a class="btn ghost" href="calendar.html?city=${c.id}&y=${j.year}&m=${j.month}">تقویم ${MONTHS[j.month - 1]} ${faNum(j.year)} ←</a>`;
+  cityPicker($('#cityPanel'), renderHome);
+  const toggle = $('#asrToggle');
+  $$('button', toggle).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.asr === state.asr)));
+  $$('button', toggle).forEach(b => b.onclick = () => {
+    state.asr = b.dataset.asr; localStorage.setItem('noor_asr', state.asr); renderHome();
+  });
+  loadAd('header', $('#adHeader'));
+  loadAd('inline', $('#adInline'));
+  clockTick(); countdown(times);
+}
+function renderCalendar() {
+  const c = city();
+  const q = new URLSearchParams(location.search);
+  const todayJ = toJalali(new Date());
+  const y = Number(q.get('y')) || todayJ.year, m = Math.min(12, Math.max(1, Number(q.get('m')) || todayJ.month));
+  $('#calTitle').textContent = `اوقات شرعی اهل سنت ${c.fa} — ${MONTHS[m - 1]} ${faNum(y)}`;
+  $('#monthNav').innerHTML = MONTHS.map((name, i) => `<a href="?city=${c.id}&y=${y}&m=${i + 1}" class="${i + 1 === m ? 'active' : ''}">${name}</a>`).join('');
+  const days = jalaliMonthDays(y, m);
+  const rows = days.map(day => {
+    const t = computeTimes(c.lat, c.lon, day.date, { asrSchool: state.asr });
+    const wd = WEEKDAYS[day.date.getUTCDay()];
+    return `<tr><td class="day ${wd === 'جمعه' ? 'friday' : ''}">${faNum(day.day)} <span class="tiny muted">${wd}</span></td>
+      ${KEYS.map(([k]) => `<td>${faTime(t[k])}</td>`).join('')}</tr>`;
+  }).join('');
+  $('#calTable').innerHTML = `<div class="table-wrap"><table><thead><tr><th>تاریخ روز</th>${KEYS.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  $('#calCity').innerHTML = `<a class="btn ghost" href="index.html">بازگشت به اوقات امروز (${c.fa})</a>`;
+  loadAd('header', $('#adHeader'));
+}
+
+async function api(path, opts = {}) {
+  const headers = { 'content-type': 'application/json', ...(opts.headers || {}) };
+  if (opts.auth !== false && state.token) headers.authorization = 'Bearer ' + state.token;
+  const r = await fetch(API + path, { ...opts, headers });
+  let body = {}; try { body = await r.json(); } catch (_) {}
+  if (!r.ok) throw new Error(body.error || `HTTP ${r.status}`);
+  return body;
+}
+function showError(el, err) { el.innerHTML = `<div class="notice err">${esc(err.message || err)}</div>`; }
+
+async function renderAds() {
+  loadAd('header', $('#adHeader'));
+  if (!API) { $('#adsAuth').innerHTML = '<div class="notice">سامانه تبلیغاتی در حال راه اندازی است.</div>'; return; }
+  if (!state.token) {
+    $('#adsAuth').innerHTML = `<div class="card"><h3>ورود تبلیغ دهنده</h3>
+      <form id="loginForm"><label class="field"><span>نام کاربری</span><input name="username" required autocomplete="username"></label>
+      <label class="field"><span>رمز عبور</span><input name="passphrase" type="password" required autocomplete="current-password"></label>
+      <button class="btn gold" type="submit">ورود</button></form>
+      <p class="tiny muted">تبلیغ دهنده جدید؟ <a href="#" id="showReg">ثبت نام کنید</a></p></div>`;
+    $('#showReg').onclick = e => { e.preventDefault(); renderRegister(); };
+    $('#loginForm').onsubmit = async e => {
+      e.preventDefault(); const f = new FormData(e.target);
+      try {
+        const r = await api('/v1/advertisers/login', { method: 'POST', auth: false, body: JSON.stringify({ username: f.get('username'), passphrase: f.get('passphrase') }) });
+        state.token = r.token; localStorage.setItem('noor_token', r.token); renderAds();
+      } catch (err) { showError($('#adsError'), err); }
+    };
+    return;
+  }
+  try {
+    const data = await api('/v1/campaigns');
+    $('#adsAuth').innerHTML = `<div class="card"><div class="list-row"><h3>کمپین های من</h3><button class="btn ghost" id="logout">خروج</button></div>
+      <form id="campForm" class="form-grid">
+        <label class="field"><span>عنوان</span><input name="title" required></label>
+        <label class="field"><span>جایگاه</span><select name="slot"><option value="header">هدر (۳۰۰×۱۰۰)</option><option value="inline">داخل صفحه</option></select></label>
+        <label class="field"><span>لینک (https)</span><input name="url" type="url" required placeholder="https://..."></label>
+        <label class="field"><span>تصویر بنر (URL)</span><input name="image" type="url" required placeholder="https://..."></label>
+        <button class="btn gold" type="submit">ارسال کمپین</button></form>
+      <div id="campList">${data.campaigns.map(c => `<div class="list-row"><div><b>${esc(c.title)}</b><div class="tiny muted">${esc(c.slot)} — ${esc(c.status)}</div></div>
+        <span class="status ${esc(c.status)}">${c.status === 'approved' ? 'تایید شده' : c.status === 'pending' ? 'در انتظار تایید' : 'رد شده'}</span>
+        <button class="btn ghost" data-stats="${esc(c.id)}">آمار</button></div>`).join('') || '<div class="empty">کمپینی ثبت نکرده اید.</div>'}</div>
+      <div id="campStats"></div></div>`;
+    $('#logout').onclick = () => { state.token = ''; localStorage.removeItem('noor_token'); renderAds(); };
+    $$('[data-stats]').forEach(b => b.onclick = async () => {
+      try {
+        const s = await api('/v1/stats/' + encodeURIComponent(b.dataset.stats));
+        $('#campStats').innerHTML = `<div class="stat-grid"><div class="stat"><span class="tiny">نمایش</span><b>${faNum(s.impressions)}</b></div><div class="stat"><span class="tiny">کلیک</span><b>${faNum(s.clicks)}</b></div><div class="stat"><span class="tiny">CTR</span><b>${s.ctr}%</b></div><div class="stat"><span class="tiny">وضعیت</span><b style="font-size:1rem">${esc(s.status)}</b></div></div>`;
+      } catch (err) { showError($('#campStats'), err); }
+    });
+    $('#campForm').onsubmit = async e => {
+      e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
+      try { await api('/v1/campaigns', { method: 'POST', body: JSON.stringify(f) }); renderAds(); }
+      catch (err) { showError($('#adsError'), err); }
+    };
+  } catch (err) { showError($('#adsAuth'), err); }
+}
+function renderRegister() {
+  $('#adsAuth').innerHTML = `<div class="card"><h3>ثبت نام تبلیغ دهنده</h3>
+    <form id="regForm"><label class="field"><span>نام کاربری (انگلیسی)</span><input name="username" pattern="[a-zA-Z0-9_]+" required></label>
+    <label class="field"><span>رمز عبور</span><input name="passphrase" type="password" minlength="8" required></label>
+    <button class="btn gold" type="submit">ثبت نام</button></form></div>`;
+  $('#regForm').onsubmit = async e => {
+    e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
+    try { await api('/v1/advertisers/register', { method: 'POST', auth: false, body: JSON.stringify(f) }); renderAds(); }
+    catch (err) { showError($('#adsError'), err); }
+  };
+}
+
+async function renderAdmin() {
+  if (!API) { $('#adminPanel').innerHTML = '<div class="notice">پنل مدیریت در حال راه اندازی است.</div>'; return; }
+  if (!state.admin) {
+    $('#adminPanel').innerHTML = `<div class="card"><h3>ورود مدیر</h3><form id="adminLogin">
+      <label class="field"><span>کلید مدیریت</span><input name="token" type="password" required></label>
+      <button class="btn gold" type="submit">ورود</button></form></div>`;
+    $('#adminLogin').onsubmit = e => {
+      e.preventDefault(); const v = new FormData(e.target).get('token');
+      state.admin = v; localStorage.setItem('noor_admin', v); renderAdmin();
+    };
+    return;
+  }
+  try {
+    const data = await api('/v1/admin/overview', { headers: { authorization: 'Bearer ' + state.admin } });
+    $('#adminPanel').innerHTML = `<div class="stat-grid"><div class="stat"><span class="tiny">کمپین ها</span><b>${faNum(data.campaigns)}</b></div><div class="stat"><span class="tiny">نمایش</span><b>${faNum(data.impressions)}</b></div><div class="stat"><span class="tiny">کلیک</span><b>${faNum(data.clicks)}</b></div><div class="stat"><span class="tiny">فعال</span><b>${faNum(data.approved)}</b></div></div>
+      <div style="margin-top:18px">${data.list.map(c => `<div class="list-row"><div><b>${esc(c.title)}</b><div class="tiny muted">${esc(c.owner)} — ${esc(c.slot)}</div></div>
+      <span class="status ${esc(c.status)}">${esc(c.status)}</span>
+      <button class="btn gold" data-set="approved" data-id="${esc(c.id)}">تایید</button><button class="btn ghost" data-set="rejected" data-id="${esc(c.id)}">رد</button></div>`).join('') || '<div class="empty">کمپینی ثبت نشده است.</div>'}</div>`;
+    $$('[data-set]').forEach(b => b.onclick = async () => {
+      try {
+        await api('/v1/admin/campaigns/' + encodeURIComponent(b.dataset.id), { method: 'PATCH', headers: { authorization: 'Bearer ' + state.admin }, body: JSON.stringify({ status: b.dataset.set }) });
+        renderAdmin();
+      } catch (err) { showError($('#adminPanel'), err); }
+    });
+  } catch (err) { state.admin = ''; localStorage.removeItem('noor_admin'); showError($('#adminPanel'), err); }
+}
+
+function init() {
+  shell();
+  if (page === 'home') { setInterval(clockTick, 1000); renderHome(); setInterval(() => renderHome(), 60000); }
+  else if (page === 'calendar') renderCalendar();
+  else if (page === 'ads') renderAds();
+  else if (page === 'admin') renderAdmin();
+}
+init();
