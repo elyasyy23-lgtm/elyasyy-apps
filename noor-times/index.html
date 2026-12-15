@@ -30,29 +30,8 @@
         </div>
       </div>
       <p class="tiny today-line" id="todayLine"></p>
-      <div class="asr-row">
-        <span class="tiny asr-label">مذهب</span>
-        <div id="madhhabSegment"></div>
-      </div>
-      <div id="fiqhBasis"></div>
-    </div>
-    <div class="card glass city-panel-shell">
-      <details class="city-picker" id="cityPicker">
-        <summary class="city-picker-toggle">
-          <span class="city-picker-title">
-            <span class="eyebrow">شهر انتخابی</span>
-            <h2 id="cityPickerTitle">تهران</h2>
-          </span>
-          <span class="city-picker-meta">
-            <span id="cityPickerMeta" class="city-picker-meta-text">تغییر شهر</span>
-            <span class="city-picker-caret" aria-hidden="true">⌄</span>
-          </span>
-        </summary>
-        <div class="city-picker-body" id="cityPanel"></div>
-      </details>
     </div>
   </div>
-  <div class="ad-slot ad-header" id="adHeader" aria-label="جایگاه تبلیغاتی هدر"></div>
 </div></section>
 <section class="section wrap"><div class="section-head"><div><span class="eyebrow">امروز</span><h2>اوقات امروز</h2></div><div class="section-action" id="monthTeaser"></div></div>
   <div class="times" id="todayTimes"></div>
@@ -71,6 +50,29 @@
   <ul class="drawer-list">
     <li><a href="index.html">اوقات شرعی</a></li>
     <li><a href="tabeir.html">تعبیر خواب</a></li>
+    <li class="drawer-section"><span class="tiny muted">تنظیمات</span></li>
+    <li class="drawer-item">
+      <details class="city-picker" id="cityPicker">
+        <summary class="city-picker-toggle">
+          <span class="city-picker-title">
+            <span class="eyebrow">شهر انتخابی</span>
+            <h2 id="cityPickerTitle">تهران</h2>
+          </span>
+          <span class="city-picker-meta">
+            <span id="cityPickerMeta">تغییر شهر</span>
+            <span class="city-picker-caret" aria-hidden="true">⌄</span>
+          </span>
+        </summary>
+        <div class="city-picker-body" id="cityPanel"></div>
+      </details>
+    </li>
+    <li class="drawer-item">
+      <div class="asr-row drawer-asr-row">
+        <span class="tiny asr-label">مذهب</span>
+        <div id="madhhabSegment"></div>
+      </div>
+      <div id="fiqhBasis"></div>
+    </li>
   </ul>
 </div>
 </body>
