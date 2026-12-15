@@ -6,7 +6,11 @@
 <meta name="description" content="تقویم کامل اوقات شرعی اهل سنت برای هر ماه شمسی شهرهای ایران.">
 <link rel="stylesheet" href="assets/styles.css"><script src="assets/config.js"></script><script type="module" src="assets/app.js"></script>
 </head><body data-page="calendar">
-<div id="head"></div><main id="main">
+<div id="head"></div>
+<button class="drawer-toggle" aria-label="باز کردن منو" aria-expanded="false" onclick="toggleDrawer()">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+<main id="main">
 <section class="hero" style="padding-bottom:50px"><div class="pattern"></div><div class="wrap">
   <span class="eyebrow">تقویم شمسی</span><h1 id="calTitle">اوقات شرعی ماهانه</h1>
   <p class="lede">جدول کامل اذان صبح، طلوع آفتاب، ظهر، عصر، مغرب و عشاء برای تمام روزهای ماه.</p>
@@ -32,4 +36,16 @@
   <nav class="month-nav" id="monthNav" aria-label="ماه های شمسی"></nav>
   <div id="calTable"></div>
 </section>
-</main><div id="foot"></div></body></html>
+</main><div id="foot"></div>
+<div id="drawerOverlay" class="drawer-overlay" onclick="closeDrawer()" aria-hidden="true"></div>
+<nav id="drawer" class="drawer" aria-label="منو اصلی">
+  <div class="drawer-head">
+    <span class="tiny">منو</span>
+    <button class="drawer-close" onclick="closeDrawer()" aria-label="بستن منو">✕</button>
+  </div>
+  <ul class="drawer-list">
+    <li><a href="index.html">اوقات شرعی</a></li>
+    <li><a href="tabeir.html">تعبیر خواب</a></li>
+  </ul>
+</nav>
+</body></html>
