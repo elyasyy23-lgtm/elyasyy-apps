@@ -92,6 +92,7 @@ function clockTick() {
   const now = new Date();
   el.textContent = faNum(new Intl.DateTimeFormat('fa-IR', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(now));
 }
+let homeTimes = null; // cached today's prayer times (minutes-from-midnight, fractional)
 function countdown(times) {
   const el = $('#countdown'); if (!el) return;
   const now = new Date();
@@ -101,11 +102,11 @@ function countdown(times) {
   const nowSec = g('second');
   let targetIdx = null, targetMin = null;
   for (let i = 0; i < KEYS.length; i++) {
-    const m = times[KEYS[i][0]]; // computeTimes returns minutes-from-midnight (number)
+    const m = Math.round(times[KEYS[i][0]]); // prayer times are fractional minutes
     if (m > nowMin) { targetIdx = i; targetMin = m; break; }
   }
-  if (targetIdx === null) { targetIdx = 0; targetMin = times[KEYS[0][0]] + 1440; }
-  let leftSec = (targetMin - nowMin) * 60 - nowSec;
+  if (targetIdx === null) { targetIdx = 0; targetMin = Math.round(times[KEYS[0][0]]) + 1440; }
+  let leftSec = Math.round((targetMin - nowMin) * 60 - nowSec); // integer seconds only
   if (leftSec < 0) leftSec += 86400;
   const hh = String(Math.floor(leftSec / 3600)).padStart(2, '0');
   const mm = String(Math.floor((leftSec % 3600) / 60)).padStart(2, '0');
@@ -117,6 +118,7 @@ function countdown(times) {
 function renderHome() {
   const c = city();
   const now = new Date();
+  homeTimes = computeTimes(c.lat, c.lon, now, { asrSchool: state.asr });
   const tomorrow = new Date(now.getTime() + 86400000);
   const times = computeTimes(c.lat, c.lon, now, { asrSchool: state.asr });
   const tomorrowTimes = computeTimes(c.lat, c.lon, tomorrow, { asrSchool: state.asr });
@@ -253,7 +255,7 @@ async function renderAdmin() {
 
 function init() {
   shell();
-  if (page === 'home') { setInterval(clockTick, 1000); renderHome(); setInterval(() => renderHome(), 60000); }
+  if (page === 'home') { setInterval(clockTick, 1000); renderHome(); setInterval(() => renderHome(), 60000); setInterval(() => { if (homeTimes) countdown(homeTimes); }, 1000); }
   else if (page === 'calendar') renderCalendar();
   else if (page === 'ads') renderAds();
   else if (page === 'admin') renderAdmin();
