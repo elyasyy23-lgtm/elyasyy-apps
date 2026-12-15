@@ -113,8 +113,8 @@ function cityPicker(target, onPick) {
       navigator.geolocation.getCurrentPosition(pos => {
         const { latitude, longitude } = pos.coords;
         let nearest = null, minDist = Infinity;
-        Object.entries(CITY_DETAILS).forEach(([id, city]) => {
-          const d = Math.hypot(latitude - city.lat, longitude - city.lon);
+        Object.entries(CITY_DETAILS).forEach(([id, cityData]) => {
+          const d = Math.hypot(latitude - cityData.lat, longitude - cityData.lon);
           if (d < minDist) { minDist = d; nearest = id; }
         });
         if (nearest) {
@@ -129,9 +129,22 @@ function cityPicker(target, onPick) {
         }
         geoBtn.textContent = 'مکان‌یابی خودکار';
       }, err => {
-        geoBtn.textContent = 'مکان‌یابی خطا';
-        setTimeout(() => geoBtn.textContent = 'مکان‌یابی خودکار', 2000);
-      });
+        let msg = 'خطا در مکان‌یابی';
+        switch (err.code) {
+          case err.PERMISSION_DENIED: msg = 'دسترسی به مکان‌یابی رد شد'; break;
+          case err.POSITION_UNAVAILABLE: msg = 'مکان‌یابی در دسترس نیست'; break;
+          case err.TIMEOUT: msg = 'مهلت مکان‌یابی تمام شد'; break;
+        }
+        geoBtn.textContent = msg;
+        setTimeout(() => geoBtn.textContent = 'مکان‌یابی خودکار', 2500);
+      }, { timeout: 10000, enableHighAccuracy: true, maximumAge: 0 });
+      // Fallback if browser never calls success/error
+      setTimeout(() => {
+        if (geoBtn.textContent === 'در حال مکان‌یابی…') {
+          geoBtn.textContent = 'خطا در اتصال به مکان‌یابی';
+          setTimeout(() => geoBtn.textContent = 'مکان‌یابی خودکار', 2500);
+        }
+      }, 11000);
     };
   }
 }
