@@ -81,14 +81,23 @@ h1{font-size:clamp(1.9rem,5.2vw,3.35rem);line-height:1.25;margin:10px 0 8px;font
 /* drawer menu (RTL — slides from right, dark overlay) */
 .drawer-overlay{position:fixed;inset:0;background:rgba(8,35,29,.55);backdrop-filter:blur(4px);z-index:55;opacity:0;pointer-events:none;transition:opacity .28s ease}
 .drawer-overlay.open{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(80vw,340px);background:var(--paper-2);border-inline-start:1px solid var(--line);box-shadow:-14px 0 40px rgba(6,35,28,.14);z-index:56;transform:translateX(120%);transition:transform .32s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(86vw,360px);background:
+  radial-gradient(ellipse 120% 40% at 50% -5%, rgba(211,169,74,.18), transparent 60%),
+  linear-gradient(180deg,#0f3d33 0%, #123d35 38%, #f6f3ea 38%, #f6f3ea 100%);
+  border-inline-start:1px solid rgba(211,169,74,.25);
+  box-shadow:-18px 0 50px rgba(6,35,28,.28);
+  z-index:56;transform:translateX(120%);
+  transition:transform .32s cubic-bezier(.22,1,.36,1);
+  display:flex;flex-direction:column;overflow-x:hidden;overflow-y:auto}
 .drawer.open{transform:translateX(0)}
-.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
-.drawer-head .tiny{color:var(--muted)}
-.drawer-close{border:0;background:transparent;color:var(--ink);font-size:1.4rem;cursor:pointer;padding:4px;line-height:1}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:20px 20px 18px;border-bottom:1px solid rgba(211,169,74,.22);background:transparent}
+.drawer-head .tiny{color:#f0dca8;font-size:1rem;font-weight:800;letter-spacing:.02em}
+.drawer-close{border:1px solid rgba(240,220,168,.28);background:rgba(255,255,255,.06);color:#f5ecd8;font-size:1.2rem;cursor:pointer;padding:6px 10px;line-height:1;border-radius:12px;min-width:44px;min-height:44px}
+.drawer-close:hover{background:rgba(255,255,255,.12)}
 .drawer-list{padding:0;margin:0;list-style:none;flex:1}
-.drawer-list a{display:block;padding:14px 20px;color:var(--ink);font-size:1rem;border-bottom:1px solid var(--line);transition:background .15s}
-.drawer-list a:hover{background:rgba(211,169,74,.07);color:var(--green-2)}
+.drawer-list a{display:block;padding:14px 20px;color:#f3ead6;font-size:1rem;border-bottom:1px solid rgba(240,220,168,.12);transition:background .15s, color .15s}
+.drawer-list a:hover{background:rgba(211,169,74,.1);color:#f7e7a8}
+.drawer-list > li:nth-child(1) a, .drawer-list > li:nth-child(2) a{background:transparent}
 /* drawer-toggle hamburger (static HTML, RTL mobile header) */
 .drawer-toggle{position:fixed;top:14px;right:14px;left:auto;z-index:60;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;padding:10px 11px;border-radius:10px;display:none;flex:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.18)}
 .drawer-toggle svg{width:22px;height:22px;display:block}
@@ -102,22 +111,50 @@ h1{font-size:clamp(1.9rem,5.2vw,3.35rem);line-height:1.25;margin:10px 0 8px;font
 .madhhab-seg .seg-btn.seg-active{background:var(--ink-2);color:#fff}
 
 /* drawer item sections */
-.drawer-section{padding:10px 16px;font-size:.75rem;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em;border-top:1px solid var(--line);margin-top:10px}
-.drawer-item{padding:8px 16px;border-bottom:1px solid var(--line)}
+.drawer-section{padding:14px 16px 8px;font-size:.78rem;color:#6b5a2a;font-weight:800;letter-spacing:.03em;border-top:1px solid rgba(26,95,74,.1);margin-top:6px;background:transparent}
+.drawer-item{padding:10px 16px;border-bottom:1px solid var(--line)}
 .drawer-item:last-child{border-bottom:none}
-.drawer-asr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:4px 0}
-.drawer-asr-row .asr-label{color:var(--ink-2);white-space:nowrap}
+.drawer .form-label{display:block;margin-bottom:8px;font-size:.86rem;color:var(--ink-2);font-weight:700}
+.drawer .form-control{position:relative}
 
-/* city picker inside drawer — compact collapsible */
-.drawer .city-picker-toggle{padding:8px 0;gap:10px}
-.drawer .city-picker-title{min-width:0}
-.drawer .city-picker-toggle h2{font-size:clamp(1.2rem,3vw,1.5rem);margin:1px 0}
-.drawer .city-picker-meta{font-size:.8rem;gap:6px}
-.drawer .city-picker-caret{width:28px;height:28px}
+/* method pill */
+.method-pill{padding:10px 12px;border-radius:14px;background:linear-gradient(180deg,rgba(17,63,54,.05),rgba(211,169,74,.08));border:1px solid rgba(26,95,74,.18);color:var(--ink);font-size:.86rem;font-weight:700}
 
-/* madhhab seg inside drawer — all 4 on one line, no overflow */
-.drawer .madhhab-seg{background:rgba(211,169,74,.08)}
-.drawer .madhhab-seg .seg-btn{white-space:nowrap;padding:5px 7px;font-size:.78rem}
+/* searchable dropdown */
+.dd-trigger{width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;border:1px solid rgba(26,95,74,.2);background:rgba(255,253,249,.92);color:var(--ink);cursor:pointer;font-family:'Vazirmatn',Tahoma,sans-serif;font-size:.95rem;box-shadow:0 4px 14px rgba(18,51,42,.06), inset 0 1px 0 rgba(255,255,255,.9);transition:transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease, border-color .2s}
+.dd-trigger:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(18,51,42,.1), inset 0 1px 0 rgba(255,255,255,.95);border-color:rgba(211,169,74,.55)}
+.dd-trigger:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dd-trigger[aria-expanded="true"]{border-color:rgba(211,169,74,.7);box-shadow:0 0 0 3px rgba(211,169,74,.12), 0 8px 18px rgba(18,51,42,.08)}
+.dd-flag{font-size:1.1rem;line-height:1;flex:0 0 auto}
+.dd-value{flex:1;text-align:right;font-weight:700;color:var(--ink)}
+.dd-caret{flex:0 0 auto;color:var(--green);transition:transform .25s ease}
+.dd-trigger[aria-expanded="true"] .dd-caret{transform:rotate(180deg)}
+
+.dd-panel{display:none;margin-top:8px;border-radius:18px;border:1px solid rgba(26,95,74,.16);background:linear-gradient(180deg,#fffdf8,#f6f2e8);box-shadow:0 16px 34px rgba(16,45,38,.14), inset 0 1px 0 rgba(255,255,255,.9);overflow:hidden}
+.dd-panel.open{display:block;animation:ddIn .18s ease-out}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.dd-search-wrap{padding:10px;border-bottom:1px solid rgba(26,95,74,.1);background:rgba(246,242,232,.7)}
+.dd-search{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(26,95,74,.18);background:#fff;font-family:'Vazirmatn',Tahoma,sans-serif;font-size:.9rem;color:var(--ink);outline:none;min-height:44px}
+.dd-search:focus{border-color:rgba(211,169,74,.7);box-shadow:0 0 0 3px rgba(211,169,74,.12)}
+.dd-list{max-height:260px;overflow-y:auto;overscroll-behavior:contain;padding:6px}
+.dd-option{width:100%;display:flex;align-items:center;gap:10px;padding:10px 10px;border:0;border-radius:12px;background:transparent;cursor:pointer;font-family:'Vazirmatn',Tahoma,sans-serif;text-align:right;color:var(--ink);min-height:44px;transition:background .15s}
+.dd-option:hover{background:rgba(26,95,74,.06)}
+.dd-option.selected{background:rgba(211,169,74,.12)}
+.dd-opt-flag{font-size:1.05rem;flex:0 0 auto}
+.dd-opt-name{font-weight:700;font-size:.92rem;color:var(--ink);flex:0 0 auto}
+.dd-opt-en{font-size:.75rem;color:#5a6a64;flex:1;text-align:left;direction:ltr}
+.dd-opt-check{color:var(--green);font-weight:800;margin-inline-start:auto}
+.dd-empty{padding:16px;text-align:center;color:var(--ink-2);font-size:.88rem}
+
+.geo-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px}
+.geo-ico{flex:0 0 auto;color:var(--green)}
+.geo-status{margin-top:8px;min-height:1.2em;line-height:1.7;color:var(--ink-2)}
+.geo-status.ok{color:#1f6a45}
+.geo-status.err{color:#a33a2b}
+
+/* madhhab seg inside drawer — wraps cleanly */
+.drawer .madhhab-seg{background:rgba(211,169,74,.08);display:flex;flex-wrap:wrap;gap:6px}
+.drawer .madhhab-seg .seg-btn{white-space:nowrap;padding:7px 10px;font-size:.8rem;min-height:40px}
 .city-panel h2{color:#fff}
 .city-panel-shell{height:100%;display:flex;flex-direction:column}
 .city-picker{height:100%}
