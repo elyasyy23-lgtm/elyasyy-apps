@@ -92,10 +92,6 @@ function clockTick() {
   const now = new Date();
   el.textContent = faNum(new Intl.DateTimeFormat('fa-IR', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(now));
 }
-function toMinutes(t) {
-  const [h, m] = String(t).split(':').map(Number);
-  return h * 60 + m;
-}
 function countdown(times) {
   const el = $('#countdown'); if (!el) return;
   const now = new Date();
@@ -105,10 +101,10 @@ function countdown(times) {
   const nowSec = g('second');
   let targetIdx = null, targetMin = null;
   for (let i = 0; i < KEYS.length; i++) {
-    const m = toMinutes(times[KEYS[i][0]]);
+    const m = times[KEYS[i][0]]; // computeTimes returns minutes-from-midnight (number)
     if (m > nowMin) { targetIdx = i; targetMin = m; break; }
   }
-  if (targetIdx === null) { targetIdx = 0; targetMin = toMinutes(times[KEYS[0][0]]) + 1440; }
+  if (targetIdx === null) { targetIdx = 0; targetMin = times[KEYS[0][0]] + 1440; }
   let leftSec = (targetMin - nowMin) * 60 - nowSec;
   if (leftSec < 0) leftSec += 86400;
   const hh = String(Math.floor(leftSec / 3600)).padStart(2, '0');
