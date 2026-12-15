@@ -20,15 +20,13 @@ const state = {
   admin: localStorage.getItem('noor_admin') || ''
 };
 const country = () => getCountry(state.country);
-const city = () => {
-  const c = findCity(state.city);
-  // If current city doesn't belong to selected country, fall back to first city of country
+const city = () => findCity(state.city);
+const validateCity = () => {
   const countryCities = getCitiesByCountry(state.country).map(x => x.id);
   if (!countryCities.includes(state.city)) {
-    state.city = countryCities[0] || 'tehran';
-    localStorage.setItem('noor_city', state.city);
+    const first = getCitiesByCountry(state.country)[0];
+    if (first) { state.city = first.id; localStorage.setItem('noor_city', state.city); }
   }
-  return findCity(state.city);
 };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -217,6 +215,7 @@ function madhhabSegment() {
 }
 
 function renderHome() {
+  validateCity();
   const c = city();
   const now = new Date();
   homeTimes = computeTimes(c.lat, c.lon, now, { madhhab: state.madhhab });
@@ -246,9 +245,11 @@ function renderHome() {
   if (basisEl) basisEl.innerHTML = `<p class="tiny muted" style="margin-top:10px"><b>بنیاد فقهی (${m.fa}):</b> ${m.basis}</p>`;
   loadAd('header', $('#adHeader'));
   loadAd('inline', $('#adInline'));
+  loadAd('inline2', $('#adInline2'));
   clockTick(); countdown(times);
 }
 function renderCalendar() {
+  validateCity();
   const c = city();
   const q = new URLSearchParams(location.search);
   const todayJ = toJalali(new Date());
