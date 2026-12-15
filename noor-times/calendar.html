@@ -10,7 +10,26 @@
 <section class="hero" style="padding-bottom:50px"><div class="pattern"></div><div class="wrap">
   <span class="eyebrow">تقویم شمسی</span><h1 id="calTitle">اوقات شرعی ماهانه</h1>
   <p class="lede">جدول کامل اذان صبح، طلوع آفتاب، ظهر، عصر، مغرب و عشاء برای تمام روزهای ماه.</p>
-  <div id="calCity"></div><div class="ad-slot ad-header" id="adHeader" aria-label="جایگاه تبلیغاتی"></div>
+  <div class="card glass city-panel-shell">
+    <details class="city-picker" id="cityPicker">
+      <summary class="city-picker-toggle">
+        <span class="city-picker-title">
+          <span class="eyebrow">شهر انتخابی</span>
+          <h2 id="cityPickerTitle">تهران</h2>
+        </span>
+        <span class="city-picker-meta">
+          <span id="cityPickerMeta" class="city-picker-meta-text">تغییر شهر</span>
+          <span class="city-picker-caret" aria-hidden="true">⌄</span>
+        </span>
+      </summary>
+      <div class="city-picker-body" id="cityPanel"></div>
+    </details>
+  </div>
+  <div class="ad-slot ad-header" id="adHeader" aria-label="جایگاه تبلیغاتی"></div>
 </div></section>
-<section class="section wrap"><div class="section-head"><h2>انتخاب ماه</h2></div><nav class="month-nav" id="monthNav" aria-label="ماه های شمسی"></nav><div id="calTable"></div></section>
+<section class="section wrap">
+  <div class="section-head"><div><span class="eyebrow">تقویم</span><h2>انتخاب ماه و مشاهده اوقات</h2></div><div class="section-action" id="calCity"></div></div>
+  <nav class="month-nav" id="monthNav" aria-label="ماه های شمسی"></nav>
+  <div id="calTable"></div>
+</section>
 </main><div id="foot"></div></body></html>
