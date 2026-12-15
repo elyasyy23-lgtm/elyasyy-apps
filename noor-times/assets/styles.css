@@ -74,6 +74,10 @@ h1{font-size:clamp(1.9rem,5.2vw,3.35rem);line-height:1.25;margin:10px 0 8px;font
 .asr-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto}
 .asr-label{color:#d8e8df;white-space:nowrap}
 
+/* fiqh basis note */
+#fiqhBasis{margin-top:10px}
+#fiqhBasis .tiny{font-size:.78rem;line-height:1.5;color:#d8e8df}
+
 /* city picker */
 .city-panel h2{color:#fff}
 .city-panel-shell{height:100%;display:flex;flex-direction:column}
@@ -98,6 +102,8 @@ details[open] .city-picker-caret{transform:rotate(180deg)}
 .seg{display:inline-flex;background:#e9efe9;border-radius:999px;padding:4px;gap:4px;max-width:100%;flex-wrap:wrap}
 .seg button{border:0;background:transparent;padding:8px 15px;border-radius:999px;cursor:pointer;color:var(--muted);font-size:.9rem;min-width:0}
 .seg button[aria-pressed=true]{background:var(--ink-2);color:#fff;font-weight:700}
+.madhhab-seg .seg-btn{padding:7px 12px;font-size:.85rem}
+.madhhab-seg .seg-btn.seg-active{background:var(--ink-2);color:#fff}
 
 /* sections */
 .section{padding:48px 0}
