@@ -37,9 +37,6 @@ function shell() {
     <a class="brand" href="index.html" aria-label="نور تایمز — صفحه اصلی">
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#f0d493" stroke-width="2"/><path d="M30 11a15 15 0 1 0 7 25 17 17 0 1 1-7-25z" fill="#f0d493"/><circle cx="33" cy="16" r="2.2" fill="#f0d493"/></svg>
       <span>نور تایمز<small>NOOR TIMES</small></span></a>
-    <button class="drawer-toggle" aria-label="باز کردن منو" aria-expanded="false" onclick="toggleDrawer()">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
     <nav class="main-nav" aria-label="ناوبری اصلی">${nav.map(([href, label, id]) => `<a href="${href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
     <a class="head-cta" href="ads.html#buy">تبلیغ کنید</a>
   </div></header>`;
