@@ -72,11 +72,11 @@ h1{font-size:clamp(1.9rem,5.2vw,3.35rem);line-height:1.25;margin:10px 0 8px;font
 
 /* asr toggle row */
 .asr-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto}
-.asr-label{color:#d8e8df;white-space:nowrap}
+.asr-label{color:var(--ink-2);white-space:nowrap}
 
 /* fiqh basis note */
 #fiqhBasis{margin-top:10px}
-#fiqhBasis .tiny{font-size:.78rem;line-height:1.5;color:#d8e8df}
+#fiqhBasis .tiny{font-size:.78rem;line-height:1.5;color:var(--ink-2)}
 
 /* drawer menu (RTL — slides from right, dark overlay) */
 .drawer-overlay{position:fixed;inset:0;background:rgba(8,35,29,.55);backdrop-filter:blur(4px);z-index:55;opacity:0;pointer-events:none;transition:opacity .28s ease}
@@ -98,15 +98,15 @@ h1{font-size:clamp(1.9rem,5.2vw,3.35rem);line-height:1.25;margin:10px 0 8px;font
 }
 /* 4-button madhhab seg — keep all 4 on one line, no wrapping */
 .madhhab-seg{display:inline-flex;background:#e9efe9;border-radius:999px;padding:4px;gap:6px;flex-wrap:nowrap}
-.madhhab-seg .seg-btn{white-space:nowrap;padding:6px 9px;font-size:.8rem;border-radius:999px}
+.madhhab-seg .seg-btn{white-space:nowrap;padding:6px 9px;font-size:.8rem;border-radius:999px;color:var(--ink-2)}
 .madhhab-seg .seg-btn.seg-active{background:var(--ink-2);color:#fff}
 
 /* drawer item sections */
-.drawer-section{padding:10px 16px;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-top:1px solid var(--line);margin-top:10px}
-.drawer-item{padding:0;border-bottom:1px solid var(--line)}
+.drawer-section{padding:10px 16px;font-size:.75rem;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em;border-top:1px solid var(--line);margin-top:10px}
+.drawer-item{padding:8px 16px;border-bottom:1px solid var(--line)}
 .drawer-item:last-child{border-bottom:none}
 .drawer-asr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:4px 0}
-.drawer-asr-row .asr-label{color:var(--gold-2);white-space:nowrap}
+.drawer-asr-row .asr-label{color:var(--ink-2);white-space:nowrap}
 
 /* city picker inside drawer — compact collapsible */
 .drawer .city-picker-toggle{padding:8px 0;gap:10px}
@@ -125,17 +125,17 @@ h1{font-size:clamp(1.9rem,5.2vw,3.35rem);line-height:1.25;margin:10px 0 8px;font
 .city-picker-toggle::-webkit-details-marker{display:none}
 .city-picker-title{min-width:0}
 .city-picker-toggle h2{margin:2px 0 0;font-size:clamp(1.4rem,3.5vw,1.8rem)}
-.city-picker-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--gold-2);font-size:.9rem;min-width:0;justify-content:flex-end}
+.city-picker-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;min-width:0;justify-content:flex-end}
 .city-picker-meta-text{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .city-picker-caret{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(240,212,147,.28);flex:none;transition:transform .2s}
 details[open] .city-picker-caret{transform:rotate(180deg)}
 .city-picker-body{margin-top:16px;padding-top:16px;border-top:1px solid rgba(240,212,147,.18)}
-.city-search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;margin-bottom:14px}
-.city-search::placeholder{color:#bcd0c6}
+.city-search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid rgba(8,35,29,.3);background:rgba(255,255,255,.12);color:var(--ink);margin-bottom:14px}
+.city-search::placeholder{color:rgba(8,35,29,.45)}
 .city-list{display:flex;flex-wrap:wrap;gap:8px;max-height:220px;overflow:auto;padding-left:4px;-webkit-overflow-scrolling:touch;align-content:flex-start}
-.city-list a{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(240,212,147,.25);font-size:.9rem;color:#eef6f1}
+.city-list a{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(8,35,29,.28);font-size:.9rem;color:var(--ink)}
 .city-list a:hover,.city-list a.active{background:var(--gold);color:var(--ink);font-weight:700}
-.selected-line{margin-top:12px;color:var(--gold-2);font-size:.9rem}
+.selected-line{margin-top:12px;color:var(--ink-2);font-size:.9rem}
 
 /* toggles */
 .seg{display:inline-flex;background:#e9efe9;border-radius:999px;padding:4px;gap:4px;max-width:100%;flex-wrap:wrap}
