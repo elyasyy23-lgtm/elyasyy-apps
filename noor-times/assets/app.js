@@ -36,21 +36,28 @@ function shell() {
 }
 
 function cityPicker(target, onPick) {
-  target.innerHTML = `<h2>شهر خود را انتخاب کنید</h2>
-    <input class="city-search" id="citySearch" type="search" placeholder="جستجوی شهر..." aria-label="جستجوی شهر">
-    <div class="city-list" id="cityList">${CITIES.map(c => `<a href="#" data-id="${c.id}" class="${c.id === state.city ? 'active' : ''}">${c.fa}</a>`).join('')}</div>
-    <div class="selected-line">شهر فعلی: <b>${city().fa}</b></div>`;
+  const c = city();
+  const title = $('#cityPickerTitle');
+  const meta = $('#cityPickerMeta');
+  if (title) title.textContent = c.fa;
+  if (meta) meta.textContent = page === 'calendar' ? 'تغییر شهر' : c.province;
+  target.innerHTML = `<p class="tiny muted" style="margin:0 0 12px;color:#d8e8df">شهر خود را جستجو کنید و انتخاب کنید.</p>
+    <input class="city-search" id="citySearch" type="search" placeholder="جستجوی شهر یا استان..." aria-label="جستجوی شهر">
+    <div class="city-list" id="cityList">${CITIES.map(x => `<a href="#" data-id="${x.id}" class="${x.id === state.city ? 'active' : ''}">${x.fa}</a>`).join('')}</div>
+    <div class="selected-line">شهر فعلی: <b>${c.fa}</b> <span class="tiny muted" style="color:#d8e8df">(${c.province})</span></div>`;
   const filter = () => {
     const q = $('#citySearch').value.trim();
     $$('#cityList a', target).forEach(a => {
-      const c = findCity(a.dataset.id);
-      a.hidden = q && !(c.fa.includes(q) || c.province.includes(q));
+      const item = findCity(a.dataset.id);
+      a.hidden = q && !(item.fa.includes(q) || item.province.includes(q));
     });
   };
   $('#citySearch', target).addEventListener('input', filter);
   $$('#cityList a', target).forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     state.city = a.dataset.id; localStorage.setItem('noor_city', state.city);
+    const details = target.closest('details');
+    if (details) details.open = false;
     onPick();
   }));
 }
@@ -93,7 +100,9 @@ function countdown(times) {
   const targetMin = KEYS.map(([k]) => times[k]).find(v => v > nowMin) ?? times.fajr + 1440;
   const left = ((targetMin - nowMin) % 1440 + 1440) % 1440;
   const nextLabel = KEYS.find(([k]) => times[k] === (targetMin % 1440))?.[1] || 'اذان صبح';
-  el.innerHTML = `<span class="muted">تا ${nextLabel}</span><strong>${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}</strong>`;
+  const hh = String(Math.floor(left / 60)).padStart(2, '0');
+  const mm = String(left % 60).padStart(2, '0');
+  el.innerHTML = `<span class="muted">تا ${nextLabel}</span><strong dir="ltr">${faNum(hh)}:${faNum(mm)}</strong>`;
 }
 
 function renderHome() {
@@ -108,7 +117,7 @@ function renderHome() {
   $('#todayLine').textContent = `${parts} — وقت محلی ${c.fa}`;
   $('#todayTimes').innerHTML = renderTimes(times, 0);
   $('#tomorrowTimes').innerHTML = renderTimes(tomorrowTimes, 0);
-  $('#monthTeaser').innerHTML = `<a class="btn ghost" href="calendar.html?city=${c.id}&y=${j.year}&m=${j.month}">تقویم ${MONTHS[j.month - 1]} ${faNum(j.year)} ←</a>`;
+  $('#monthTeaser').innerHTML = `<a class="btn ghost" href="calendar.html?city=${c.id}&y=${j.year}&m=${j.month}">تقویم ${MONTHS[j.month - 1]} ${faNum(j.year)}</a>`;
   cityPicker($('#cityPanel'), renderHome);
   const toggle = $('#asrToggle');
   $$('button', toggle).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.asr === state.asr)));
