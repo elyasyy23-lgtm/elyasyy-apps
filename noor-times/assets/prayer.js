@@ -66,37 +66,38 @@ function degrees(r) { return r * 180 / Math.PI; }
 function mod360(v) { return ((v % 360) + 360) % 360; }
 
 // Madhhab fiqh configuration.
+// Astronomical BASE = Muslim World League (MWL): Fajr 18°, Isha 17° below horizon.
+// Madhhab differences apply ONLY to Asr shadow factor (1x vs 2x) and derived windows.
 // asrFactor: 1 = shadow equals object length (1x); 2 = shadow equals twice object length (2x).
-// fajrAngle: solar depression angle for true dawn (Fajr).
-// ishaTwilight: 'ahmar' = red twilight disappears (shafaq ahmar); 'abyad' = white twilight disappears (shafaq abyad).
-// ishaAngle: operational solar-depression angle for when Isha starts (after Maghrib).
-// ishaEnd: 'untilFajr' = Isha valid until Fajr; 'untilFirstThirdNight' = Isha valid until first third of night.
+// fajrAngle / ishaAngle: operational solar-depression angle (MWL base: 18 / 17).
+// ishaTwilight: 'ahmar' = red twilight; 'abyad' = white twilight.
+// ishaEnd: 'untilFajr' = Isha valid until Fajr; 'untilFirstThirdNight' = until first third of night.
 // dhuhrEndShadow: 1 = Dhuhr ends when shadow reaches 1x object length; 2 = when shadow reaches 2x.
 // basis: Persian fiqh note shown in UI.
 export const MADHHABS = {
   shafii: {
     id: 'shafii', fa: 'شافعی', label: 'مذهب شافعی',
-    asrFactor: 1, fajrAngle: 18, ishaTwilight: 'ahmar', ishaAngle: 17,
+    asrFactor: 1, fajrAngle: 18, ishaAngle: 17, ishaTwilight: 'ahmar',
     ishaEnd: 'untilFajr', dhuhrEndShadow: 1,
-    basis: 'فجر صادق با زاویه ۱۸ درجه؛ عصر وقتی سایه برابر با طول شیء است (۱×)؛ غروب شَفَق أَحْمَر (شفق سرخ) beginnings عشاء؛ وقت عشاء تا بروز فجر.'
+    basis: 'بنکضر پایه محاسبه MWL: فجر ۱۸° و عشاء ۱۷° زیر افق. عصر شافعی وقتی سایه برابر با طول شیء است (۱×). غروب شَفَق أَحْمَر (شفق سرخ) beginnings عشاء؛ وقت عشاء تا بروز فجر.'
   },
   hanafi: {
     id: 'hanafi', fa: 'حنفی', label: 'مذهب حنفی',
-    asrFactor: 2, fajrAngle: 18, ishaTwilight: 'abyad', ishaAngle: 18,
+    asrFactor: 2, fajrAngle: 18, ishaAngle: 17, ishaTwilight: 'abyad',
     ishaEnd: 'untilFajr', dhuhrEndShadow: 2,
-    basis: 'فجر صادق با زاویه ۱۸ درجه؛ عصر وقتی سایه دو برابر طول شیء است (۲×)؛ غروب شَفَق أَبْيَض (شفق سفید) beginnings عشاء؛ وقت عشاء تا بروز فجر.'
+    basis: 'بنکضر پایه محاسبه MWL: فجر ۱۸° و عشاء ۱۷° زیر افق. عصر حنفی وقتی سایه دو برابر طول شیء است (۲×). غروب شَفَق أَبْيَض (شفق سفید) beginnings عشاء؛ وقت عشاء تا بروز فجر.'
   },
   maliki: {
     id: 'maliki', fa: 'مالکی', label: 'مذهب مالکی',
-    asrFactor: 1, fajrAngle: 18, ishaTwilight: 'ahmar', ishaAngle: 12,
+    asrFactor: 1, fajrAngle: 18, ishaAngle: 17, ishaTwilight: 'ahmar',
     ishaEnd: 'untilFirstThirdNight', dhuhrEndShadow: 1,
-    basis: 'فجر صادق با زاویه ۱۸ درجه؛ عصر وقتی سایه برابر با طول شیء است (۱×)؛ غروب شَفَق أَحْمَر (شفق سرخ) شروع عشاء؛ وقت عشاء تا ثلث اول شب.'
+    basis: 'بنکضر پایه محاسبه MWL: فجر ۱۸° و عشاء ۱۷° زیر افق. عصر مالکی وقتی سایه برابر با طول شیء است (۱×). غروب شَفَق أَحْمَر (شفق سرخ) beginnings عشاء؛ وقت عشاء تا ثلث اول شب.'
   },
   hanbali: {
     id: 'hanbali', fa: 'حنبلی', label: 'مذهب حنبلی',
-    asrFactor: 1, fajrAngle: 18, ishaTwilight: 'ahmar', ishaAngle: 12,
+    asrFactor: 1, fajrAngle: 18, ishaAngle: 17, ishaTwilight: 'ahmar',
     ishaEnd: 'untilFirstThirdNight', dhuhrEndShadow: 1,
-    basis: 'فجر صادق با زاویه ۱۸ درجه؛ عصر وقتی سایه برابر با طول شیء است (۱×)؛ غروب شَفَق أَحْمَر (شفق سرخ) شروع عشاء؛ وقت عشاء تا ثلث اول شب.'
+    basis: 'بنکضر پایه محاسبه MWL: فجر ۱۸° و عشاء ۱۷° زیر افق. عصر حنبلی وقتی سایه برابر با طول شیء است (۱×). غروب شَفَق أَحْمَر (شفق سرخ) beginnings عشاء؛ وقت عشاء تا ثلث اول شب.'
   }
 };
 
