@@ -84,6 +84,7 @@ function cityPicker(target, onPick) {
     const firstCity = getCitiesByCountry(state.country)[0];
     if (firstCity) { state.city = firstCity.id; localStorage.setItem('noor_city', state.city); }
     cityPicker(target, onPick);
+    onPick();
   }));
   const filter = () => {
     const q = $('#citySearch').value.trim();
