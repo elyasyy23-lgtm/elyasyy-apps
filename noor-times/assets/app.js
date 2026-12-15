@@ -1,5 +1,5 @@
 // NOOR TIMES — frontend behavior. All prayer math runs locally; API only for ads/dashboards.
-import { CITIES, MONTHS, WEEKDAYS, findCity, computeTimes, toJalali, jalaliMonthDays, faNum, faTime, MADHHABS, listMadhhabs, getMadhhab, listCountries, getCountry, getCitiesByCountry } from './prayer.js';
+import { CITIES, MONTHS, WEEKDAYS, findCity, computeTimes, toJalali, jalaliMonthDays, faNum, faTime, MADHHABS, listMadhhabs, getMadhhab, listCountries, getCountry, getCitiesByCountry, CITY_DETAILS } from './prayer.js';
 
 const API = (window.NOOR_API || '').replace(/\/$/, '');
 const $ = (s, root = document) => root.querySelector(s);
@@ -20,7 +20,7 @@ const state = {
   admin: localStorage.getItem('noor_admin') || ''
 };
 const country = () => getCountry(state.country);
-const city = () => findCity(state.city);
+const city = () => CITY_DETAILS[state.city] ? { id: state.city, ...CITY_DETAILS[state.city] } : findCity(state.city);
 const validateCity = () => {
   const countryCities = getCitiesByCountry(state.country).map(x => x.id);
   if (!countryCities.includes(state.city)) {
@@ -69,8 +69,7 @@ function cityPicker(target, onPick) {
     <p class="tiny muted" style="margin:12px 0 8px;color:var(--muted)">شهر خود را انتخاب کنید:</p>
     <input class="city-search" id="citySearch" type="search" placeholder="جستجوی شهر..." aria-label="جستجوی شهر">
     <div class="city-list" id="cityList">${countryCities.map(x => `<a href="#" data-id="${x.id}" class="${x.id === state.city ? 'active' : ''}">${x.fa}</a>`).join('')}</div>
-    <div class="selected-line">کشور فعلی: <b>${co.fa}</b> <span class="tiny muted" style="color:var(--muted)">— شهر فعلی: <b>${c.fa}</b></span></div>
-    <button class="btn ghost" id="geoBtn" style="width:100%;margin-top:10px">مکان‌یابی خودکار</button>`;
+    <div class="selected-line">کشور فعلی: <b>${co.fa}</b> <span class="tiny muted" style="color:var(--muted)">— شهر فعلی: <b>${c.fa}</b></span></div>`;
   const countryFilter = () => {
     const q = $('#countrySearch').value.trim();
     $$('#countryList a', target).forEach(a => {
