@@ -130,6 +130,10 @@ h1{font-size:clamp(1.9rem,5.2vw,3.35rem);line-height:1.25;margin:10px 0 8px;font
 .city-picker-caret{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(240,212,147,.28);flex:none;transition:transform .2s}
 details[open] .city-picker-caret{transform:rotate(180deg)}
 .city-picker-body{margin-top:16px;padding-top:16px;border-top:1px solid rgba(240,212,147,.18)}
+/* country list inside drawer */
+.country-list{display:flex;flex-wrap:wrap;gap:8px;max-height:180px;overflow:auto;padding-left:4px;-webkit-overflow-scrolling:touch;align-content:flex-start}
+.country-list a{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(8,35,29,.28);font-size:.9rem;color:var(--ink)}
+.country-list a:hover,.country-list a.active{background:var(--gold);color:var(--ink);font-weight:700}
 .city-search{width:100%;padding:11px 14px;border-radius:12px;border:1px solid rgba(8,35,29,.3);background:rgba(255,255,255,.12);color:var(--ink);margin-bottom:14px}
 .city-search::placeholder{color:rgba(8,35,29,.45)}
 .city-list{display:flex;flex-wrap:wrap;gap:8px;max-height:220px;overflow:auto;padding-left:4px;-webkit-overflow-scrolling:touch;align-content:flex-start}
