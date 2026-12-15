@@ -15,16 +15,42 @@
   <h1 id="pageTitle">اوقات شرعی اهل سنت</h1>
   <p class="lede">اوقات دقیق نماز، طلوع و غروب آفتاب برای شهر شما — با امکان انتخاب عصر شافعی یا حنفی و تقویم کامل ماهانه.</p>
   <div class="hero-grid">
-    <div class="card glass">
-      <div class="list-row"><div><span class="tiny">وقت محلی تهران</span><div id="liveClock" class="countdown" style="font-size:1.5rem;font-weight:800;direction:ltr"></div></div><div id="countdown" class="countdown"></div></div>
-      <p class="tiny" id="todayLine"></p>
-      <div class="seg" id="asrToggle" role="group" aria-label="مذهب عصر"><button data-asr="shafii">عصر شافعی</button><button data-asr="hanafi">عصر حنفی</button></div>
+    <div class="card glass hero-status">
+      <div class="hero-status-top">
+        <div class="clock-block">
+          <span class="tiny">ساعت محلی تهران</span>
+          <div id="liveClock" aria-live="off"></div>
+        </div>
+        <div class="countdown-wrap">
+          <span class="tiny countdown-kicker">مانده تا اذان بعدی</span>
+          <div id="countdown" class="countdown countdown-block" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="tiny today-line" id="todayLine"></p>
+      <div class="asr-row">
+        <span class="tiny asr-label">مذهب عصر</span>
+        <div class="seg" id="asrToggle" role="group" aria-label="مذهب عصر"><button data-asr="shafii">عصر شافعی</button><button data-asr="hanafi">عصر حنفی</button></div>
+      </div>
     </div>
-    <div class="card glass city-panel" id="cityPanel"></div>
+    <div class="card glass city-panel-shell">
+      <details class="city-picker" id="cityPicker">
+        <summary class="city-picker-toggle">
+          <span class="city-picker-title">
+            <span class="eyebrow">شهر انتخابی</span>
+            <h2 id="cityPickerTitle">تهران</h2>
+          </span>
+          <span class="city-picker-meta">
+            <span id="cityPickerMeta" class="city-picker-meta-text">تغییر شهر</span>
+            <span class="city-picker-caret" aria-hidden="true">⌄</span>
+          </span>
+        </summary>
+        <div class="city-picker-body" id="cityPanel"></div>
+      </details>
+    </div>
   </div>
   <div class="ad-slot ad-header" id="adHeader" aria-label="جایگاه تبلیغاتی هدر"></div>
 </div></section>
-<section class="section wrap"><div class="section-head"><div><span class="eyebrow">امروز</span><h2>اوقات امروز</h2></div><div id="monthTeaser"></div></div>
+<section class="section wrap"><div class="section-head"><div><span class="eyebrow">امروز</span><h2>اوقات امروز</h2></div><div class="section-action" id="monthTeaser"></div></div>
   <div class="times" id="todayTimes"></div>
   <div class="ad-slot ad-inline" id="adInline" aria-label="جایگاه تبلیغاتی"></div>
 </section>
