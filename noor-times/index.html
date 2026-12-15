@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>نور تایمز | اوقات شرعی اهل سنت</title>
 <link rel="canonical" href="https://elyasyy23-lgtm.github.io/elyasyy-apps/noor-times/">
-<meta name="description" content="اوقات شرعی اهل سنت شهرهای ایران با روش MWL، عصر شافعی و حنفی، تقویم ماهانه و شمارش معکوس اذان.">
+<meta name="description" content="اوقات شرعی اهل سنت شهرهای ایران با محاسبه چهار مذهب (شافعی، حنفی، مالکی، حنبی)، تقویم ماهانه و شمارش معکوس اذان.">
 <link rel="stylesheet" href="assets/styles.css">
 <script src="assets/config.js"></script>
 <script type="module" src="assets/app.js"></script>
@@ -11,9 +11,9 @@
 <div id="head"></div>
 <main id="main">
 <section class="hero"><div class="pattern"></div><div class="wrap">
-  <span class="eyebrow">اوقات شرعی اهل سنت • روش MWL</span>
+  <span class="eyebrow">اوقات شرعی اهل سنت • روش محاسبهچهار مذهب</span>
   <h1 id="pageTitle">اوقات شرعی اهل سنت</h1>
-  <p class="lede">اوقات دقیق نماز، طلوع و غروب آفتاب برای شهر شما — با امکان انتخاب عصر شافعی یا حنفی و تقویم کامل ماهانه.</p>
+  <p class="lede">اوقات دقیق نماز، طلوع و غروب آفتاب برای شهر شما — با انتخاب مذهب شافعی، حنفی، مالکی یا حنبی و تقویم کامل ماهانه.</p>
   <div class="hero-grid">
     <div class="card glass hero-status">
       <div class="hero-status-top">
@@ -28,9 +28,10 @@
       </div>
       <p class="tiny today-line" id="todayLine"></p>
       <div class="asr-row">
-        <span class="tiny asr-label">مذهب عصر</span>
-        <div class="seg" id="asrToggle" role="group" aria-label="مذهب عصر"><button data-asr="shafii">عصر شافعی</button><button data-asr="hanafi">عصر حنفی</button></div>
+        <span class="tiny asr-label">مذهب</span>
+        <div id="madhhabSegment"></div>
       </div>
+      <div id="fiqhBasis"></div>
     </div>
     <div class="card glass city-panel-shell">
       <details class="city-picker" id="cityPicker">
@@ -55,6 +56,6 @@
   <div class="ad-slot ad-inline" id="adInline" aria-label="جایگاه تبلیغاتی"></div>
 </section>
 <section class="section wrap" style="padding-top:0"><div class="section-head"><div><span class="eyebrow">فردا</span><h2>اوقات فردا</h2></div></div><div class="times" id="tomorrowTimes"></div></section>
-<section class="wrap"><div class="card"><h2>درباره محاسبات نور تایمز</h2><p>زمان فجر با زاویه ۱۸ درجه زیر افق و عشاء با ۱۷ درجه محاسبه می‌شود. عصر شافعی بر پایه سایه برابر با طول شیء و عصر حنفی بر پایه دو برابر آن است. تمام اوقات به time zone تهران (UTC+3:30) نمایش داده می‌شود.</p></div></section>
+<section class="wrap"><div class="card"><h2>درباره محاسبات نور تایمز</h2><p>زمان فجر با زاویه ۱۸ درجه زیر افق محاسبه می‌شود. عصر شافعی/مالکی/حنبلی وقتی سایه برابر با طول شیء است (۱×) و عصر حنفی وقتی سایه دو برابر طول شیء است (۲×). عشاء حنفی/شافعی تا بروز فجر و عشاء مالکی/حنبلی تا ثلث اول شب معتبر است. تمام اوقات به time zone تهران (UTC+3:30) نمایش داده می‌شود.</p></div></section>
 </main><div id="foot"></div>
 </body></html>
