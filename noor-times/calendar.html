@@ -14,21 +14,6 @@
 <section class="hero" style="padding-bottom:50px"><div class="pattern"></div><div class="wrap">
   <span class="eyebrow">تقویم شمسی</span><h1 id="calTitle">اوقات شرعی ماهانه</h1>
   <p class="lede">جدول کامل اذان صبح، طلوع آفتاب، ظهر، عصر، مغرب و عشاء برای تمام روزهای ماه.</p>
-  <div class="card glass city-panel-shell">
-    <details class="city-picker" id="cityPicker">
-      <summary class="city-picker-toggle">
-        <span class="city-picker-title">
-          <span class="eyebrow">شهر انتخابی</span>
-          <h2 id="cityPickerTitle">تهران</h2>
-        </span>
-        <span class="city-picker-meta">
-          <span id="cityPickerMeta" class="city-picker-meta-text">تغییر شهر</span>
-          <span class="city-picker-caret" aria-hidden="true">⌄</span>
-        </span>
-      </summary>
-      <div class="city-picker-body" id="cityPanel"></div>
-    </details>
-  </div>
   <div class="ad-slot ad-header" id="adHeader" aria-label="جایگاه تبلیغاتی"></div>
 </div></section>
 <section class="section wrap">
@@ -46,6 +31,29 @@
   <ul class="drawer-list">
     <li><a href="index.html">اوقات شرعی</a></li>
     <li><a href="tabeir.html">تعبیر خواب</a></li>
+    <li class="drawer-section"><span class="tiny muted">تنظیمات</span></li>
+    <li class="drawer-item">
+      <details class="city-picker" id="cityPicker">
+        <summary class="city-picker-toggle">
+          <span class="city-picker-title">
+            <span class="eyebrow">شهر انتخابی</span>
+            <h2 id="cityPickerTitle">تهران</h2>
+          </span>
+          <span class="city-picker-meta">
+            <span id="cityPickerMeta">تغییر شهر</span>
+            <span class="city-picker-caret" aria-hidden="true">⌄</span>
+          </span>
+        </summary>
+        <div class="city-picker-body" id="cityPanel"></div>
+      </details>
+    </li>
+    <li class="drawer-item">
+      <div class="asr-row drawer-asr-row">
+        <span class="tiny asr-label">مذهب</span>
+        <div id="madhhabSegment"></div>
+      </div>
+      <div id="fiqhBasis"></div>
+    </li>
   </ul>
 </nav>
 </body></html>
