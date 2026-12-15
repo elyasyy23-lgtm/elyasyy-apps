@@ -92,17 +92,30 @@ function clockTick() {
   const now = new Date();
   el.textContent = faNum(new Intl.DateTimeFormat('fa-IR', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(now));
 }
+function toMinutes(t) {
+  const [h, m] = String(t).split(':').map(Number);
+  return h * 60 + m;
+}
 function countdown(times) {
   const el = $('#countdown'); if (!el) return;
   const now = new Date();
-  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(now);
-  const nowMin = Number(parts.find(p => p.type === 'hour').value) * 60 + Number(parts.find(p => p.type === 'minute').value);
-  const targetMin = KEYS.map(([k]) => times[k]).find(v => v > nowMin) ?? times.fajr + 1440;
-  const left = ((targetMin - nowMin) % 1440 + 1440) % 1440;
-  const nextLabel = KEYS.find(([k]) => times[k] === (targetMin % 1440))?.[1] || 'اذان صبح';
-  const hh = String(Math.floor(left / 60)).padStart(2, '0');
-  const mm = String(left % 60).padStart(2, '0');
-  el.innerHTML = `<span class="muted">تا ${nextLabel}</span><strong dir="ltr">${faNum(hh)}:${faNum(mm)}</strong>`;
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(now);
+  const g = (type) => Number(parts.find(p => p.type === type).value);
+  const nowMin = g('hour') * 60 + g('minute');
+  const nowSec = g('second');
+  let targetIdx = null, targetMin = null;
+  for (let i = 0; i < KEYS.length; i++) {
+    const m = toMinutes(times[KEYS[i][0]]);
+    if (m > nowMin) { targetIdx = i; targetMin = m; break; }
+  }
+  if (targetIdx === null) { targetIdx = 0; targetMin = toMinutes(times[KEYS[0][0]]) + 1440; }
+  let leftSec = (targetMin - nowMin) * 60 - nowSec;
+  if (leftSec < 0) leftSec += 86400;
+  const hh = String(Math.floor(leftSec / 3600)).padStart(2, '0');
+  const mm = String(Math.floor((leftSec % 3600) / 60)).padStart(2, '0');
+  const ss = String(leftSec % 60).padStart(2, '0');
+  const nextLabel = KEYS[targetIdx][1] || 'اذان صبح';
+  el.innerHTML = `<span class="muted">تا ${nextLabel}</span><strong dir="ltr">${faNum(hh)}:${faNum(mm)}:${faNum(ss)}</strong>`;
 }
 
 function renderHome() {
