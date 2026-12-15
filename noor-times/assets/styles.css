@@ -78,7 +78,7 @@ h1{font-size:clamp(1.9rem,5.2vw,3.35rem);line-height:1.25;margin:10px 0 8px;font
 .city-panel h2{color:#fff}
 .city-panel-shell{height:100%;display:flex;flex-direction:column}
 .city-picker{height:100%}
-.city-picker-toggle{width:100%;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;cursor:pointer;padding:0;margin:0}
+.city-picker-toggle{width:100%;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;padding:10px 0;margin:0}
 .city-picker-toggle::-webkit-details-marker{display:none}
 .city-picker-title{min-width:0}
 .city-picker-toggle h2{margin:2px 0 0;font-size:clamp(1.4rem,3.5vw,1.8rem)}
@@ -101,7 +101,7 @@ details[open] .city-picker-caret{transform:rotate(180deg)}
 
 /* sections */
 .section{padding:48px 0}
-.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;padding-inline-start:10px}
 .section-head > *{min-width:0}
 .section-head h2{font-size:clamp(1.35rem,4.8vw,1.9rem);margin:0;line-height:1.35}
 .section-action{margin-inline-start:auto;max-width:100%}
@@ -208,7 +208,7 @@ td.friday{color:#a8791d}
   .brand{font-size:1.2rem}
   nav.main-nav{order:3;width:100%;margin-inline-start:0;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;-webkit-overflow-scrolling:touch}
   nav.main-nav a{flex:0 0 auto}
-  .head-cta{margin-inline-start:auto}
+  .head-cta{margin-inline-start:auto;margin-inline-end:16px}
   .hero{border-radius:0 0 28px 28px;padding:32px 0 42px}
   .lede{font-size:.96rem;margin-bottom:18px}
   .card{padding:18px}
