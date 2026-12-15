@@ -14,6 +14,7 @@ if (!localStorage.getItem('noor_madhhab') && localStorage.getItem('noor_asr')) {
 const state = {
   city: localStorage.getItem('noor_city') || 'tehran',
   madhhab: savedMadhhab,
+  drawerOpen: false,
   token: localStorage.getItem('noor_token') || '',
   admin: localStorage.getItem('noor_admin') || ''
 };
@@ -36,6 +37,9 @@ function shell() {
     <a class="brand" href="index.html" aria-label="نور تایمز — صفحه اصلی">
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#f0d493" stroke-width="2"/><path d="M30 11a15 15 0 1 0 7 25 17 17 0 1 1-7-25z" fill="#f0d493"/><circle cx="33" cy="16" r="2.2" fill="#f0d493"/></svg>
       <span>نور تایمز<small>NOOR TIMES</small></span></a>
+    <button class="drawer-toggle" aria-label="باز کردن منو" aria-expanded="false" onclick="toggleDrawer()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
     <nav class="main-nav" aria-label="ناوبری اصلی">${nav.map(([href, label, id]) => `<a href="${href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
     <a class="head-cta" href="ads.html#buy">تبلیغ کنید</a>
   </div></header>`;
@@ -106,6 +110,22 @@ function clockTick() {
   const now = new Date();
   el.textContent = faNum(new Intl.DateTimeFormat('fa-IR', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(now));
 }
+// Drawer menu (RTL — slides from right, dark overlay, closes on overlay click or swipe)
+window.toggleDrawer = () => {
+  state.drawerOpen = !state.drawerOpen;
+  const el = $('#drawer'); const ov = $('#drawerOverlay'); const btn = $('.drawer-toggle');
+  if (state.drawerOpen) { el.classList.add('open'); ov.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+  else { el.classList.remove('open'); ov.classList.remove('open'); btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+};
+window.closeDrawer = () => { if (state.drawerOpen) window.toggleDrawer(); };
+// swipe close on drawer: track touch, close if dragged right-to-left (toward right edge in RTL means closing from right)
+let touchStartX = 0;
+$('#drawer')?.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+$('#drawer')?.addEventListener('touchend', e => {
+  if (!state.drawerOpen) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (dx > 60) window.closeDrawer();
+}, {passive:true});
 let homeTimes = null; // cached today's prayer times (minutes-from-midnight, fractional)
 function countdown(times) {
   const el = $('#countdown'); if (!el) return;
