@@ -194,7 +194,22 @@ function renderCalendar() {
   const madhhab = q.get('madhhab') || state.madhhab;
   if (madhhab !== state.madhhab) { state.madhhab = madhhab; localStorage.setItem('noor_madhhab', madhhab); }
   $('#calTitle').textContent = `اوقات شرعی اهل سنت ${c.fa} — ${MONTHS[mth - 1]} ${faNum(y)}`;
+  const m = getMadhhab(state.madhhab);
   $('#monthNav').innerHTML = MONTHS.map((name, i) => `<a href="?city=${c.id}&y=${y}&m=${i + 1}&madhhab=${madhhab}" class="${i + 1 === mth ? 'active' : ''}">${name}</a>`).join('');
+  cityPicker($('#cityPanel'), renderCalendar);
+  const seg = $('#madhhabSegment');
+  if (seg) {
+    seg.innerHTML = madhhabSegment();
+    $$('.seg-btn', seg).forEach(b => {
+      b.onclick = () => {
+        state.madhhab = b.dataset.madhhab;
+        localStorage.setItem('noor_madhhab', state.madhhab);
+        renderCalendar();
+      };
+    });
+  }
+  const basisEl = $('#fiqhBasis');
+  if (basisEl) basisEl.innerHTML = `<p class="tiny muted" style="margin-top:10px"><b>بنیاد فقهی (${m.fa}):</b> ${m.basis}</p>`;
   const days = jalaliMonthDays(y, mth);
   const rows = days.map(day => {
     const t = computeTimes(c.lat, c.lon, day.date, { madhhab: state.madhhab });
