@@ -166,7 +166,6 @@ function renderHome() {
   $('#todayLine').textContent = `${parts} — وقت محلی ${c.fa}`;
   $('#todayTimes').innerHTML = renderTimes(times, 0);
   $('#tomorrowTimes').innerHTML = renderTimes(tomorrowTimes, 0);
-  $('#monthTeaser').innerHTML = `<a class="btn ghost" href="calendar.html?city=${c.id}&y=${j.year}&m=${j.month}&madhhab=${state.madhhab}">تقویم ${MONTHS[j.month - 1]} ${faNum(j.year)}</a>`;
   cityPicker($('#cityPanel'), renderHome);
   // Madhhab segment
   const seg = $('#madhhabSegment');
