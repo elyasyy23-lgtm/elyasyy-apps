@@ -1,5 +1,5 @@
 // NOOR TIMES — frontend behavior. All prayer math runs locally; API only for ads/dashboards.
-import { CITIES, MONTHS, WEEKDAYS, findCity, computeTimes, toJalali, jalaliMonthDays, faNum, faTime, MADHHABS, listMadhhabs, getMadhhab } from './prayer.js';
+import { CITIES, MONTHS, WEEKDAYS, findCity, computeTimes, toJalali, jalaliMonthDays, faNum, faTime, MADHHABS, listMadhhabs, getMadhhab, listCountries, getCountry, getCitiesByCountry } from './prayer.js';
 
 const API = (window.NOOR_API || '').replace(/\/$/, '');
 const $ = (s, root = document) => root.querySelector(s);
@@ -12,13 +12,24 @@ if (!localStorage.getItem('noor_madhhab') && localStorage.getItem('noor_asr')) {
   localStorage.removeItem('noor_asr');
 }
 const state = {
+  country: localStorage.getItem('noor_country') || 'iran',
   city: localStorage.getItem('noor_city') || 'tehran',
   madhhab: savedMadhhab,
   drawerOpen: false,
   token: localStorage.getItem('noor_token') || '',
   admin: localStorage.getItem('noor_admin') || ''
 };
-const city = () => findCity(state.city);
+const country = () => getCountry(state.country);
+const city = () => {
+  const c = findCity(state.city);
+  // If current city doesn't belong to selected country, fall back to first city of country
+  const countryCities = getCitiesByCountry(state.country).map(x => x.id);
+  if (!countryCities.includes(state.city)) {
+    state.city = countryCities[0] || 'tehran';
+    localStorage.setItem('noor_city', state.city);
+  }
+  return findCity(state.city);
+};
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // Display keys (includes sunrise for the time grid).
@@ -49,19 +60,39 @@ function shell() {
 
 function cityPicker(target, onPick) {
   const c = city();
+  const co = country();
   const title = $('#cityPickerTitle');
   const meta = $('#cityPickerMeta');
   if (title) title.textContent = c.fa;
-  if (meta) meta.textContent = page === 'calendar' ? 'تغییر شهر' : c.province;
-  target.innerHTML = `<p class="tiny muted" style="margin:0 0 12px;color:#d8e8df">شهر خود را جستجو کنید و انتخاب کنید.</p>
-    <input class="city-search" id="citySearch" type="search" placeholder="جستجوی شهر یا استان..." aria-label="جستجوی شهر">
-    <div class="city-list" id="cityList">${CITIES.map(x => `<a href="#" data-id="${x.id}" class="${x.id === state.city ? 'active' : ''}">${x.fa}</a>`).join('')}</div>
-    <div class="selected-line">شهر فعلی: <b>${c.fa}</b> <span class="tiny muted" style="color:#d8e8df">(${c.province})</span></div>`;
+  if (meta) meta.textContent = co.fa;
+  const countryCities = getCitiesByCountry(state.country);
+  target.innerHTML = `<p class="tiny muted" style="margin:0 0 10px;color:var(--muted)">کشور خود را انتخاب کنید:</p>
+    <div class="country-list" id="countryList">${listCountries().map(x => `<a href="#" data-id="${x.id}" class="${x.id === state.country ? 'active' : ''}">${x.fa}</a>`).join('')}</div>
+    <p class="tiny muted" style="margin:12px 0 8px;color:var(--muted)">شهر خود را انتخاب کنید:</p>
+    <input class="city-search" id="citySearch" type="search" placeholder="جستجوی شهر..." aria-label="جستجوی شهر">
+    <div class="city-list" id="cityList">${countryCities.map(x => `<a href="#" data-id="${x.id}" class="${x.id === state.city ? 'active' : ''}">${x.fa}</a>`).join('')}</div>
+    <div class="selected-line">کشور فعلی: <b>${co.fa}</b> <span class="tiny muted" style="color:var(--muted)">— شهر فعلی: <b>${c.fa}</b></span></div>
+    <button class="btn ghost" id="geoBtn" style="width:100%;margin-top:10px">مکان‌یابی خودکار</button>`;
+  const countryFilter = () => {
+    const q = $('#countrySearch').value.trim();
+    $$('#countryList a', target).forEach(a => {
+      const item = getCountry(a.dataset.id);
+      a.hidden = q && !(item.fa.includes(q));
+    });
+  };
+  $$('#countryList a', target).forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    state.country = a.dataset.id; localStorage.setItem('noor_country', state.country);
+    // Reset city to first city of new country
+    const firstCity = getCitiesByCountry(state.country)[0];
+    if (firstCity) { state.city = firstCity.id; localStorage.setItem('noor_city', state.city); }
+    cityPicker(target, onPick);
+  }));
   const filter = () => {
     const q = $('#citySearch').value.trim();
     $$('#cityList a', target).forEach(a => {
-      const item = findCity(a.dataset.id);
-      a.hidden = q && !(item.fa.includes(q) || item.province.includes(q));
+      const item = getCitiesByCountry(state.country).find(x => x.id === a.dataset.id);
+      a.hidden = q && !(item.fa.includes(q));
     });
   };
   $('#citySearch', target).addEventListener('input', filter);
@@ -72,6 +103,39 @@ function cityPicker(target, onPick) {
     if (details) details.open = false;
     onPick();
   }));
+  const geoBtn = $('#geoBtn');
+  if (geoBtn) {
+    geoBtn.onclick = () => {
+      if (!navigator.geolocation) {
+        geoBtn.textContent = 'مکان‌یابی پشتیبانی نمی‌شود';
+        setTimeout(() => geoBtn.textContent = 'مکان‌یابی خودکار', 2000);
+        return;
+      }
+      geoBtn.textContent = 'در حال مکان‌یابی…';
+      navigator.geolocation.getCurrentPosition(pos => {
+        const { latitude, longitude } = pos.coords;
+        let nearest = null, minDist = Infinity;
+        Object.entries(CITY_DETAILS).forEach(([id, city]) => {
+          const d = Math.hypot(latitude - city.lat, longitude - city.lon);
+          if (d < minDist) { minDist = d; nearest = id; }
+        });
+        if (nearest) {
+          const countryId = Object.keys(CITY_BY_COUNTRY).find(cid => CITY_BY_COUNTRY[cid].includes(nearest));
+          state.country = countryId || 'iran';
+          state.city = nearest;
+          localStorage.setItem('noor_country', state.country);
+          localStorage.setItem('noor_city', state.city);
+          const details = target.closest('details');
+          if (details) details.open = false;
+          onPick();
+        }
+        geoBtn.textContent = 'مکان‌یابی خودکار';
+      }, err => {
+        geoBtn.textContent = 'مکان‌یابی خطا';
+        setTimeout(() => geoBtn.textContent = 'مکان‌یابی خودکار', 2000);
+      });
+    };
+  }
 }
 
 function nextKey(times, nowMin, keyList = PRAYER_KEYS) {
