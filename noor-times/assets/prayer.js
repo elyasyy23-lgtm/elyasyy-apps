@@ -37,6 +37,124 @@ export const CITIES = [
   { id: 'shahr-e-kord', fa: 'شهرکرد', lat: 32.3258, lon: 50.8653, province: 'چهارمحال و بختیاری' }
 ];
 
+export const COUNTRIES = [
+  { id: 'iran', fa: 'ایران', code: 'IR' },
+  { id: 'saudi_arabia', fa: 'عربستان سعودی', code: 'SA' },
+  { id: 'uae', fa: 'امارات متحده عربی', code: 'AE' },
+  { id: 'qatar', fa: 'قطر', code: 'QA' },
+  { id: 'kuwait', fa: 'کویت', code: 'KW' },
+  { id: 'oman', fa: 'عمان', code: 'OM' },
+  { id: 'iraq', fa: 'عراق', code: 'IQ' },
+  { id: 'egypt', fa: 'مصر', code: 'EG' },
+  { id: 'turkey', fa: 'ترکیه', code: 'TR' },
+  { id: 'pakistan', fa: 'پاکستان', code: 'PK' },
+  { id: 'india', fa: 'هند', code: 'IN' },
+  { id: 'indonesia', fa: 'اندونزی', code: 'ID' },
+  { id: 'malaysia', fa: 'مالزی', code: 'MY' },
+  { id: 'bangladesh', fa: 'بنگلادش', code: 'BD' },
+];
+
+export const CITY_BY_COUNTRY = {
+  iran: ['tehran','mashhad','isfahan','karaj','tabriz','shiraz','ahvaz','qom','kermanshah','urmia','rasht','zahedan','kerman','arake','hamadan','yazd','sanandaj','khorramabad','gorgan','sari','semnan','bandarabbas','zanjan','qazvin','ardabil','bojnurd','birjand','shahrekord','yasuj','bushehr','ilam'],
+  saudi_arabia: ['mecca','medina','riyadh','jeddah','dammam'],
+  uae: ['dubai','abu_dhabi','sharjah'],
+  qatar: ['doha'],
+  kuwait: ['kuwait_city'],
+  oman: ['muscat','salalah'],
+  iraq: ['baghdad','basra','mosul'],
+  egypt: ['cairo','alexandria'],
+  turkey: ['istanbul','ankara','izmir'],
+  pakistan: ['karachi','lahore','islamabad'],
+  india: ['delhi','mumbai'],
+  indonesia: ['jakarta'],
+  malaysia: ['kuala_lumpur'],
+  bangladesh: ['dhaka'],
+};
+
+export const CITY_DETAILS = {
+  // Iran
+  tehran: { fa: 'تهران', lat: 35.6892, lon: 51.3890 },
+  mashhad: { fa: 'مشهد', lat: 36.2972, lon: 59.6067 },
+  isfahan: { fa: 'اصفهان', lat: 32.6572, lon: 51.6771 },
+  karaj: { fa: 'کرج', lat: 35.8320, lon: 50.9924 },
+  tabriz: { fa: 'تبریز', lat: 38.0800, lon: 46.2919 },
+  shiraz: { fa: 'شیراز', lat: 29.5918, lon: 52.5837 },
+  ahvaz: { fa: 'اهواز', lat: 31.3183, lon: 48.6706 },
+  qom: { fa: 'قم', lat: 34.6416, lon: 50.8746 },
+  kermanshah: { fa: 'کرمانشاه', lat: 34.3142, lon: 47.0650 },
+  urmia: { fa: 'ارومیه', lat: 37.5527, lon: 45.0761 },
+  rasht: { fa: 'رشت', lat: 37.2805, lon: 49.5832 },
+  zahedan: { fa: 'زاهدان', lat: 29.4963, lon: 60.8629 },
+  kerman: { fa: 'کرمان', lat: 30.2839, lon: 57.0833 },
+  arake: { fa: 'اراک', lat: 34.0918, lon: 49.6892 },
+  hamadan: { fa: 'همدان', lat: 34.7992, lon: 48.5147 },
+  yazd: { fa: 'یزد', lat: 31.8974, lon: 54.1359 },
+  sanandaj: { fa: 'سنندج', lat: 35.3142, lon: 46.9968 },
+  khorramabad: { fa: 'خرم آباد', lat: 33.4873, lon: 48.3558 },
+  gorgan: { fa: 'گرگان', lat: 36.8444, lon: 54.4389 },
+  sari: { fa: 'ساری', lat: 36.5635, lon: 53.0600 },
+  semnan: { fa: 'سمنان', lat: 35.5729, lon: 53.3960 },
+  bandarabbas: { fa: 'بندرعباس', lat: 27.1832, lon: 56.2779 },
+  zanjan: { fa: 'زنجان', lat: 36.6737, lon: 48.4788 },
+  qazvin: { fa: 'قزوین', lat: 36.2684, lon: 50.0041 },
+  ardabil: { fa: 'اردبیل', lat: 38.2496, lon: 48.2933 },
+  bojnurd: { fa: 'بجنورد', lat: 37.4710, lon: 57.3273 },
+  birjand: { fa: 'بیرجند', lat: 32.8663, lon: 59.2214 },
+  shahrekord: { fa: 'شهرکرد', lat: 32.3258, lon: 50.8653 },
+  yasuj: { fa: 'یاسوج', lat: 30.6683, lon: 51.5876 },
+  bushehr: { fa: 'بوشهر', lat: 28.9234, lon: 50.8365 },
+  ilam: { fa: 'ایلام', lat: 33.6374, lon: 46.4227 },
+  // Saudi Arabia
+  mecca: { fa: 'مکه', lat: 21.4225, lon: 39.8262 },
+  medina: { fa: 'مدینه', lat: 24.4539, lon: 39.6137 },
+  riyadh: { fa: 'ریاض', lat: 24.7136, lon: 46.6753 },
+  jeddah: { fa: 'جدّه', lat: 21.4858, lon: 39.1925 },
+  dammam: { fa: 'دمام', lat: 26.4356, lon: 50.1031 },
+  // UAE
+  dubai: { fa: 'دبی', lat: 25.2048, lon: 55.2708 },
+  abu_dhabi: { fa: 'ابوظبی', lat: 24.4539, lon: 54.3773 },
+  sharjah: { fa: 'شارجه', lat: 25.3464, lon: 55.4213 },
+  // Qatar
+  doha: { fa: 'دوحه', lat: 25.2867, lon: 51.5325 },
+  // Kuwait
+  kuwait_city: { fa: 'شهر کویت', lat: 29.3759, lon: 47.9774 },
+  // Oman
+  muscat: { fa: 'ماسکات', lat: 23.5881, lon: 58.3829 },
+  salalah: { fa: 'صلاله', lat: 17.0180, lon: 54.0930 },
+  // Iraq
+  baghdad: { fa: 'بغداد', lat: 33.3153, lon: 44.3661 },
+  basra: { fa: 'بصرة', lat: 30.5083, lon: 47.7568 },
+  mosul: { fa: 'موصل', lat: 36.3353, lon: 43.1189 },
+  // Egypt
+  cairo: { fa: 'قاهره', lat: 30.0444, lon: 31.2357 },
+  alexandria: { fa: 'اسکندریه', lat: 31.2001, lon: 29.9187 },
+  // Turkey
+  istanbul: { fa: 'استانبول', lat: 41.0082, lon: 28.9784 },
+  ankara: { fa: 'انقره', lat: 39.9334, lon: 32.8597 },
+  izmir: { fa: 'ازمیر', lat: 38.4192, lon: 27.1287 },
+  // Pakistan
+  karachi: { fa: 'کراچی', lat: 24.8607, lon: 67.0011 },
+  lahore: { fa: 'لاهور', lat: 31.5497, lon: 74.3436 },
+  islamabad: { fa: 'اسلام‌آباد', lat: 33.6844, lon: 73.0479 },
+  // India
+  delhi: { fa: 'دلی', lat: 28.6139, lon: 77.2090 },
+  mumbai: { fa: 'مومبئی', lat: 19.0760, lon: 72.8777 },
+  // Indonesia
+  jakarta: { fa: 'جاکارتا', lat: -6.2088, lon: 106.8456 },
+  // Malaysia
+  kuala_lumpur: { fa: 'کوالالامپور', lat: 3.1390, lon: 101.6869 },
+  // Bangladesh
+  dhaka: { fa: 'داکا', lat: 23.8103, lon: 90.4125 },
+};
+
+export function listCountries() { return COUNTRIES; }
+export function getCountry(id) { return COUNTRIES.find(c => c.id === id) || COUNTRIES[0]; }
+export function getCitiesByCountry(countryId) {
+  const ids = CITY_BY_COUNTRY[countryId] || [];
+  return ids.map(id => ({ id, ...CITY_DETAILS[id] })).filter(Boolean);
+}
+
+
 export const MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
 export const WEEKDAYS = ['یکشنبه','دوشنبه','سه شنبه','چهارشنبه','پنجشنبه','جمعه','شنبه'];
 const FA_DIGITS = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
