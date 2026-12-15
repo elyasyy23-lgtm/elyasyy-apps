@@ -90,15 +90,22 @@ h1{font-size:clamp(1.9rem,5.2vw,3.35rem);line-height:1.25;margin:10px 0 8px;font
 .drawer-list a{display:block;padding:14px 20px;color:var(--ink);font-size:1rem;border-bottom:1px solid var(--line);transition:background .15s}
 .drawer-list a:hover{background:rgba(211,169,74,.07);color:var(--green-2)}
 /* drawer-toggle hamburger (static HTML, RTL mobile header) */
-.drawer-toggle{position:fixed;top:14px;left:14px;z-index:60;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;padding:10px;border-radius:10px;display:none;flex:none;backdrop-filter:blur(4px)}
+.drawer-toggle{position:fixed;top:14px;right:14px;left:auto;z-index:60;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;padding:10px 11px;border-radius:10px;display:none;flex:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.18)}
+.drawer-toggle svg{width:22px;height:22px;display:block}
 @media (max-width:900px){
   .drawer-toggle{display:flex}
+  .head-cta{display:none!important}
 }
-/* 4-button madhhab seg */
-.madhhab-seg .seg-btn{padding:7px 11px;font-size:.84rem}
+/* 4-button madhhab seg — keep all 4 on one line, no wrapping */
+.madhhab-seg{display:inline-flex;background:#e9efe9;border-radius:999px;padding:4px;gap:6px;flex-wrap:nowrap}
+.madhhab-seg .seg-btn{white-space:nowrap;padding:6px 9px;font-size:.8rem;border-radius:999px}
 .madhhab-seg .seg-btn.seg-active{background:var(--ink-2);color:#fff}
 
-/* city picker */
+/* drawer item sections */
+.drawer-section{padding:10px 20px;font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;border-top:1px solid var(--line);margin-top:8px}
+.drawer-item{padding:0}
+.drawer-asr-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:4px 0}
+.drawer-asr-row .asr-label{color:var(--gold-2);white-space:nowrap}
 .city-panel h2{color:#fff}
 .city-panel-shell{height:100%;display:flex;flex-direction:column}
 .city-picker{height:100%}
@@ -239,6 +246,7 @@ td.friday{color:#a8791d}
   .lede{font-size:.96rem;margin-bottom:18px}
   .card{padding:18px}
   .hero-status-top{grid-template-columns:1fr;gap:14px}
+  .hero-status{padding:16px;gap:12px}
   .countdown-wrap{padding-inline-start:0;border-inline-start:0;padding-top:14px;border-top:1px solid rgba(240,212,147,.22)}
   .countdown{align-items:baseline}
   .section{padding:38px 0}
