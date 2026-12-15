@@ -1,5 +1,6 @@
 // NOOR TIMES — Sunni prayer-time engine and calendar helpers (no dependencies).
 // All times are Asia/Tehran local minutes; angles in degrees.
+// Per-madhhab calculation engine: Shafi'i / Hanafi / Maliki / Hanbali.
 
 export const CITIES = [
   { id: 'tehran', fa: 'تهران', lat: 35.6892, lon: 51.3890, province: 'تهران' },
@@ -64,16 +65,58 @@ function rad(d) { return d * Math.PI / 180; }
 function degrees(r) { return r * 180 / Math.PI; }
 function mod360(v) { return ((v % 360) + 360) % 360; }
 
+// Madhhab fiqh configuration.
+// asrFactor: 1 = shadow equals object length (1x); 2 = shadow equals twice object length (2x).
+// fajrAngle: solar depression angle for true dawn (Fajr).
+// ishaTwilight: 'ahmar' = red twilight disappears (shafaq ahmar); 'abyad' = white twilight disappears (shafaq abyad).
+// ishaAngle: operational solar-depression angle for when Isha starts (after Maghrib).
+// ishaEnd: 'untilFajr' = Isha valid until Fajr; 'untilFirstThirdNight' = Isha valid until first third of night.
+// dhuhrEndShadow: 1 = Dhuhr ends when shadow reaches 1x object length; 2 = when shadow reaches 2x.
+// basis: Persian fiqh note shown in UI.
+export const MADHHABS = {
+  shafii: {
+    id: 'shafii', fa: 'شافعی', label: 'مذهب شافعی',
+    asrFactor: 1, fajrAngle: 18, ishaTwilight: 'ahmar', ishaAngle: 17,
+    ishaEnd: 'untilFajr', dhuhrEndShadow: 1,
+    basis: 'فجر صادق با زاویه ۱۸ درجه؛ عصر وقتی سایه برابر با طول شیء است (۱×)؛ غروب شَفَق أَحْمَر (شفق سرخ) beginnings عشاء؛ وقت عشاء تا بروز فجر.'
+  },
+  hanafi: {
+    id: 'hanafi', fa: 'حنفی', label: 'مذهب حنفی',
+    asrFactor: 2, fajrAngle: 18, ishaTwilight: 'abyad', ishaAngle: 18,
+    ishaEnd: 'untilFajr', dhuhrEndShadow: 2,
+    basis: 'فجر صادق با زاویه ۱۸ درجه؛ عصر وقتی سایه دو برابر طول شیء است (۲×)؛ غروب شَفَق أَبْيَض (شفق سفید) beginnings عشاء؛ وقت عشاء تا بروز فجر.'
+  },
+  maliki: {
+    id: 'maliki', fa: 'مالکی', label: 'مذهب مالکی',
+    asrFactor: 1, fajrAngle: 18, ishaTwilight: 'ahmar', ishaAngle: 12,
+    ishaEnd: 'untilFirstThirdNight', dhuhrEndShadow: 1,
+    basis: 'فجر صادق با زاویه ۱۸ درجه؛ عصر وقتی سایه برابر با طول شیء است (۱×)؛ غروب شَفَق أَحْمَر (شفق سرخ) شروع عشاء؛ وقت عشاء تا ثلث اول شب.'
+  },
+  hanbali: {
+    id: 'hanbali', fa: 'حنبلی', label: 'مذهب حنبلی',
+    asrFactor: 1, fajrAngle: 18, ishaTwilight: 'ahmar', ishaAngle: 12,
+    ishaEnd: 'untilFirstThirdNight', dhuhrEndShadow: 1,
+    basis: 'فجر صادق با زاویه ۱۸ درجه؛ عصر وقتی سایه برابر با طول شیء است (۱×)؛ غروب شَفَق أَحْمَر (شفق سرخ) شروع عشاء؛ وقت عشاء تا ثلث اول شب.'
+  }
+};
+
+// Backward-compat map: old asrSchool values → new madhhab ids.
+export const ASR_SCHOOL_TO_MADHHAB = { shafii: 'shafii', hanafi: 'hanafi' };
+
 // result: local minutes from midnight (Asia/Tehran, UTC+3:30, no DST).
 export function computeTimes(lat, lon, date, opts = {}) {
-  const fajrAngle = opts.fajrAngle ?? -18;
-  const ishaAngle = opts.ishaAngle ?? -17;
-  const maghribAngle = opts.maghribAngle ?? -2.6;
-  const asrFactor = opts.asrSchool === 'hanafi' ? 2 : 1;
+  const madhhabId = opts.madhhab || ASR_SCHOOL_TO_MADHHAB[opts.asrSchool] || 'shafii';
+  const m = MADHHABS[madhhabId] || MADHHABS.shafi;
+
+  const fajrAngle = opts.fajrAngle ?? m.fajrAngle;
+  const ishaAngle = opts.ishaAngle ?? m.ishaAngle;
+  const maghribAngle = opts.maghribAngle ?? 2.6;
+  const asrFactor = opts.asrFactor ?? m.asrFactor;
   const tz = 210;
+
   const local = new Date(date.getTime() + tz * 60000);
-  const y = local.getUTCFullYear(), m = local.getUTCMonth() + 1, d = local.getUTCDate();
-  const n = jd(y, m, d) + (720 - tz) / 1440 - 2451545.0;
+  const y = local.getUTCFullYear(), month = local.getUTCMonth() + 1, d = local.getUTCDate();
+  const n = jd(y, month, d) + (720 - tz) / 1440 - 2451545.0;
   const L = mod360(280.460 + 0.9856474 * n);
   const g = rad(mod360(357.528 + 0.9856003 * n));
   const lambda = rad(mod360(L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)));
@@ -82,18 +125,37 @@ export function computeTimes(lat, lon, date, opts = {}) {
   const ra = mod360(degrees(Math.atan2(Math.cos(eps) * Math.sin(lambda), Math.cos(lambda))));
   const eq = 4 * ((mod360(L - ra + 540)) - 180);
   const noon = 720 - 4 * lon - eq + tz;
-  const noonAlt = 90 - lat + degrees(dec); // dec is declination angle in radians
+  const noonAlt = 90 - lat + degrees(dec);
   const noonShadow = 1 / Math.tan(rad(Math.max(1, Math.min(89, noonAlt))));
   const asrAlt = degrees(Math.atan(1 / (asrFactor + noonShadow)));
+
+  const fajr = noon - cosHA(-fajrAngle, lat, dec);
+  const sunrise = noon - cosHA(-0.833, lat, dec);
+  const dhuhr = noon;
+  const asr = noon + cosHA(asrAlt, lat, dec);
+  const maghrib = noon + cosHA(-maghribAngle, lat, dec);
+  const isha = noon + cosHA(-ishaAngle, lat, dec);
+
+  // Isha end for Maliki/Hanbali: first third of the night (night = Maghrib to Fajr next day).
+  let ishaEnd = null;
+  if (m.ishaEnd === 'untilFirstThirdNight') {
+    const fajrNextDay = fajr + 1440; // fajr is before noon; next calendar day's fajr
+    const nightDuration = fajrNextDay - maghrib;
+    ishaEnd = maghrib + nightDuration / 3;
+  }
+
   return {
-    fajr: noon - cosHA(fajrAngle, lat, dec),
-    sunrise: noon - cosHA(-0.833, lat, dec),
-    dhuhr: noon,
-    asr: noon + cosHA(asrAlt, lat, dec),
-    maghrib: noon + cosHA(maghribAngle, lat, dec),
-    isha: noon + cosHA(ishaAngle, lat, dec)
+    fajr, sunrise, dhuhr, asr, maghrib, isha,
+    ishaEnd,
+    madhhab: madhhabId,
+    asrFactor,
+    dhuhrEndShadow: m.dhuhrEndShadow,
+    basis: m.basis
   };
 }
+
+export function getMadhhab(id) { return MADHHABS[id] || MADHHABS.shafi; }
+export function listMadhhabs() { return Object.values(MADHHABS); }
 
 const jalaliFmt = new Intl.DateTimeFormat('en-US-u-ca-persian-nu-latn', {
   timeZone: 'Asia/Tehran', year: 'numeric', month: 'numeric', day: 'numeric'
@@ -103,7 +165,6 @@ export function toJalali(date) {
   return { year: parts.year, month: parts.month, day: parts.day };
 }
 export function jalaliMonthDays(jy, jm) {
-  // First six Jalali months are 31 days; approximate the start then scan both sides.
   const base = Date.UTC(jy + 621, 2, 21) + (jm - 1) * 31 * 86400000;
   const out = [];
   for (let i = -5; i < 40; i++) {
