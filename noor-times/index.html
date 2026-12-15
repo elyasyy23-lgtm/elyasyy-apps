@@ -54,28 +54,55 @@
     <li><a href="tabeir.html">تعبیر خواب</a></li>
     <li class="drawer-section"><span class="tiny muted">تنظیمات</span></li>
     <li class="drawer-item">
-      <details class="city-picker" id="cityPicker">
-        <summary class="city-picker-toggle">
-          <span class="city-picker-title">
-            <span class="eyebrow">شهر انتخابی</span>
-            <h2 id="cityPickerTitle">تهران</h2>
-          </span>
-          <span class="city-picker-meta">
-            <span id="cityPickerMeta">تغییر شهر</span>
-            <span class="city-picker-caret" aria-hidden="true">⌄</span>
-          </span>
-        </summary>
-        <div class="city-picker-body" id="cityPanel"></div>
-      </details>
+      <div class="form-control">
+        <label class="form-label">مذهب فقهی</label>
+        <div id="madhhabSegment" class="madhhab-wrap"></div>
+      </div>
     </li>
     <li class="drawer-item">
-      <div class="asr-row drawer-asr-row">
-        <span class="tiny asr-label">مذهب</span>
-      <div id="madhhabSegment"></div>
+      <div class="form-control">
+        <label class="form-label">روش محاسبه</label>
+        <div class="method-pill" id="methodPill" aria-label="روش محاسبه">MWL — فجر ۱۸° / عشاء ۱۷°</div>
+      </div>
+    </li>
+    <li class="drawer-item">
+      <div class="form-control">
+        <label class="form-label" id="countryLabel">انتخاب کشور</label>
+        <button type="button" class="dd-trigger" id="countryTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="countryLabel countryValue">
+          <span class="dd-flag" id="countryFlag">🇮🇷</span>
+          <span class="dd-value" id="countryValue">ایران</span>
+          <svg class="dd-caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="dd-panel" id="countryPanel" role="listbox" aria-labelledby="countryLabel">
+          <div class="dd-search-wrap">
+            <input class="dd-search" id="countrySearch" type="search" placeholder="جستجوی کشور (فارسی / English)..." autocomplete="off" aria-label="جستجوی کشور">
+          </div>
+          <div class="dd-list" id="countryList"></div>
+        </div>
+      </div>
+    </li>
+    <li class="drawer-item">
+      <div class="form-control">
+        <label class="form-label" id="cityLabel">انتخاب شهر</label>
+        <button type="button" class="dd-trigger" id="cityTrigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cityLabel cityValue">
+          <span class="dd-flag" id="cityFlag">📍</span>
+          <span class="dd-value" id="cityValue">تهران</span>
+          <svg class="dd-caret" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="dd-panel" id="cityPanel" role="listbox" aria-labelledby="cityLabel">
+          <div class="dd-search-wrap">
+            <input class="dd-search" id="citySearch" type="search" placeholder="جستجوی شهر..." autocomplete="off" aria-label="جستجوی شهر">
+          </div>
+          <div class="dd-list" id="cityList"></div>
+        </div>
       </div>
     </li>
     <li class="drawer-item geo-section">
-      <button class="btn ghost" id="geoBtn" style="width:100%">مکان‌یابی خودکار</button>
+      <button class="btn ghost geo-btn" id="geoBtn" type="button">
+        <svg class="geo-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+        <span>بازیابی خودکار موقعیت</span>
+      </button>
+      <div class="tiny geo-status" id="geoStatus" aria-live="polite"></div>
     </li>
   </ul>
 </nav>
