@@ -194,6 +194,35 @@ function initCountryCitySelects() {
   document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closePanels(); });
 }
 
+let homeTimes = null; // cached today's prayer times (minutes-from-midnight, fractional)
+function countdown(times) {
+  const el = $('#countdown'); if (!el) return;
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(now);
+  const g = (type) => Number(parts.find(p => p.type === type).value);
+  const nowMin = g('hour') * 60 + g('minute');
+  const nowSec = g('second');
+  const next = nextKey(times, nowMin, PRAYER_KEYS);
+  const idx = PRAYER_KEYS.findIndex(([k]) => k === next);
+  const targetMin = Math.round(times[next]);
+  let leftSec = Math.round((targetMin - nowMin) * 60 - nowSec); // integer seconds only
+  if (leftSec < 0) leftSec += 86400;
+  const hh = String(Math.floor(leftSec / 3600)).padStart(2, '0');
+  const mm = String(Math.floor((leftSec % 3600) / 60)).padStart(2, '0');
+  const ss = String(leftSec % 60).padStart(2, '0');
+  const nextLabel = PRAYER_KEYS[idx][1] || 'اذان صبح';
+  el.innerHTML = `<span class="muted">تا ${nextLabel}</span><strong dir="ltr">${faNum(hh)}:${faNum(mm)}:${faNum(ss)}</strong>`;
+}
+
+function madhhabSegment() {
+  const m = getMadhhab(state.madhhab);
+  const items = listMadhhabs().map(x => {
+    const pressed = x.id === state.madhhab;
+    return `<button type="button" data-madhhab="${x.id}" class="seg-btn${pressed ? ' seg-active' : ''}" aria-pressed="${pressed}">${x.fa}</button>`;
+  }).join('');
+  return `<div class="seg madhhab-seg" role="group" aria-label="مذهب">${items}</div>`;
+}
+
 function renderHome() {
   validateCity();
   const c = city();
