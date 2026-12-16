@@ -23,4 +23,105 @@
   <div class="card"><h2>جایگاه های تبلیغاتی</h2><p>جایگاه اول در هدر سایت قرار دارد که بالاترین بازدهی را دارد. جایگاه دوم داخل صفحه است و در موبایل پس از محتوای اصلی نمایش داده می شود.</p>
   <div class="notice">برای شروع، در پنل تبلیغ دهنده ثبت نام کنید، بنر و لینک خود را وارد کرده و کمپین خود را برای تایید ارسال نمایید.</div>
   <div id="adsError"></div></div></div></section>
-</main><div id="foot"></div></body></html>
+</main><div id="foot"></div>
+<!-- settings drawer (mystical, RTL) -->
+<div id="drawerOverlay" class="drawer-overlay" onclick="closeDrawer()" aria-hidden="true"></div>
+<aside id="drawer" class="drawer" aria-label="تنظیمات">
+  <div class="drawer-sky" aria-hidden="true">
+    <div class="drawer-moon"></div>
+    <div class="drawer-stars"></div>
+    <div class="drawer-mosque">
+      <svg viewBox="0 0 320 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="">
+        <defs>
+          <linearGradient id="mGold" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#f6e7b2"/><stop offset="100%" stop-color="#caa45a"/></linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#mGold)" stroke-width="1.6" opacity="0.95">
+          <path d="M160 28c-18 18-28 38-28 60v14h56V88c0-22-10-42-28-60z"/>
+          <circle cx="160" cy="18" r="4" fill="#f6e7b2" stroke="none"/>
+          <path d="M132 102h56v44h-56z"/>
+          <path d="M60 78l20-18 20 18v68H60zM220 78l20-18 20 18v68h-40z"/>
+          <path d="M80 60v-10M240 60v-10" />
+          <path d="M20 146h280" stroke-opacity=".6"/>
+          <path d="M96 146v-26c0-10 8-18 18-18s18 8 18 18v26M188 146v-26c0-10 8-18 18-18s18 8 18 18v26" />
+          <path d="M150 146v-18a10 10 0 0 1 20 0v18"/>
+        </g>
+        <g fill="#f6e7b2" opacity=".55">
+          <circle cx="38" cy="28" r="1.5"/><circle cx="92" cy="18" r="1"/><circle cx="270" cy="26" r="1.5"/><circle cx="300" cy="44" r="1"/><circle cx="54" cy="52" r="1"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="drawer-head">
+    <div class="drawer-brand">
+      <svg class="drawer-crescent" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.5 2.5A9.5 9.5 0 1 0 21.5 16a8 8 0 1 1-7-13.5z"/></svg>
+      <span class="drawer-brand-title">تنظیمات نور تایمز</span>
+    </div>
+    <button class="drawer-close" type="button" aria-label="بستن" onclick="closeDrawer()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </div>
+  <nav class="drawer-tabs" aria-label="بخش‌ها">
+    <a class="drawer-tab active" href="index.html">اوقات شرعی</a>
+    <a class="drawer-tab" href="tabeir.html">تعبیر خواب</a>
+    <a class="drawer-tab" href="admin.html">تنظیمات</a>
+  </nav>
+  <div class="drawer-body">
+    <div class="drawer-field">
+      <label class="drawer-label" id="lblMadhhab">مذهب فقهی</label>
+      <div class="madhhab-segment" id="madhhabSegment" role="radiogroup" aria-labelledby="lblMadhhab">
+        <button type="button" class="seg-btn" data-madhhab="shafii">شافعی</button>
+        <button type="button" class="seg-btn" data-madhhab="hanafi">حنفی</button>
+        <button type="button" class="seg-btn" data-madhhab="maliki">مالکی</button>
+        <button type="button" class="seg-btn" data-madhhab="hanbali">حنبلی</button>
+      </div>
+      <p class="drawer-hint" id="madhhabHint">اثر مذهب فقط در زمان <b>عصر</b> است.</p>
+    </div>
+    <div class="drawer-field">
+      <span class="drawer-label">روش محاسبه</span>
+      <div class="method-pill" id="methodPill"><span class="method-pill-icon" aria-hidden="true">◎</span><span class="method-pill-text">MWL — فجر ۱۸° / عشاء ۱۷°</span></div>
+      <p class="drawer-hint muted">روش محاسبه بر اساس استاندارد MWL است (ثابت).</p>
+    </div>
+    <div class="drawer-field">
+      <label class="drawer-label" for="countrySearch">انتخاب کشور</label>
+      <div class="dd" id="countryDD">
+        <button type="button" class="dd-trigger" id="countryTrigger" aria-haspopup="listbox" aria-expanded="false">
+          <span class="dd-flag" id="countryFlag">🌍</span>
+          <span class="dd-value" id="countryValue">کشور</span>
+          <svg class="dd-caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+        </button>
+        <div class="dd-panel" id="countryPanel">
+          <div class="dd-search-wrap"><svg class="dd-search-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 104.47 10.03l3.75 3.75 1.41-1.41-3.75-3.75A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg><input id="countrySearch" class="dd-search" type="search" placeholder="جستجوی کشور..." autocomplete="off" /></div>
+          <div class="dd-list" id="countryList" role="listbox"></div>
+        </div>
+      </div>
+    </div>
+    <div class="drawer-field">
+      <label class="drawer-label" for="citySearch">انتخاب شهر</label>
+      <div class="dd" id="cityDD">
+        <button type="button" class="dd-trigger" id="cityTrigger" aria-haspopup="listbox" aria-expanded="false">
+          <span class="dd-flag" id="cityFlag">📍</span>
+          <span class="dd-value" id="cityValue">شهر</span>
+          <svg class="dd-caret" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z"/></svg>
+        </button>
+        <div class="dd-panel" id="cityPanel">
+          <div class="dd-search-wrap"><svg class="dd-search-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 104.47 10.03l3.75 3.75 1.41-1.41-3.75-3.75A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg><input id="citySearch" class="dd-search" type="search" placeholder="جستجوی شهر..." autocomplete="off" /></div>
+          <div class="dd-list" id="cityList" role="listbox"></div>
+        </div>
+      </div>
+      <p class="drawer-hint muted">فهرست شهرها بر اساس کشور انتخاب‌شده نمایش داده می‌شود.</p>
+    </div>
+    <div class="drawer-field">
+      <button type="button" class="geo-btn" id="geoBtn">
+        <svg class="geo-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
+        <span>بازیابی خودکار موقعیت</span>
+      </button>
+      <div id="geoStatus" class="geo-status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <span class="drawer-foot-mark" aria-hidden="true">✦</span>
+    <span class="drawer-foot-text">نور تایمز — دقت در وقت، آرامش در دل</span>
+  </div>
+</aside>
+
+</body></html>
