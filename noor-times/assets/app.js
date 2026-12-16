@@ -1,5 +1,5 @@
 // NOOR TIMES — frontend behavior. All prayer math runs locally; API only for ads/dashboards.
-import { CITIES, MONTHS, WEEKDAYS, findCity, computeTimes, toJalali, jalaliMonthDays, faNum, faTime, MADHHABS, listMadhhabs, getMadhhab, listCountries, getCountry, getCitiesByCountry, CITY_DETAILS } from './prayer.js';
+import { CITIES, MONTHS, WEEKDAYS, findCity, computeTimes, toJalali, jalaliMonthDays, faNum, faTime, MADHHABS, listMadhhabs, getMadhhab, listCountries, getCountry, getCitiesByCountry, CITY_DETAILS, getCityTz, localMinutesNow, localDateParts, localNoonDate } from './prayer.js';
 
 const API = (window.NOOR_API || '').replace(/\/$/, '');
 const $ = (s, root = document) => root.querySelector(s);
@@ -22,6 +22,8 @@ const _city = (() => {
 const state = { country:_country, city:_city, madhhab:savedMadhhab, drawerOpen:false, token:localStorage.getItem('noor_token')||'', admin:localStorage.getItem('noor_admin')||'' };
 const country = () => getCountry(state.country);
 const city = () => CITY_DETAILS[state.city] ? { id: state.city, ...CITY_DETAILS[state.city] } : findCity(state.city);
+const cityTz = () => getCityTz(city());
+const nowInCity = () => new Date();
 const validateCity = () => {
   const countryCities = getCitiesByCountry(state.country).map(x => x.id);
   if (!countryCities.includes(state.city)) {
@@ -38,7 +40,7 @@ const PRAYER_KEYS = [['fajr', 'اذان صبح'], ['dhuhr', 'اذان ظهر'], 
 
 function shell() {
   const nav = [
-    ['', 'اوقات شرعی', 'home'], ['calendar.html', 'تقویم ماهانه', 'calendar'],
+    ['index.html', 'اوقات شرعی', 'home'], ['calendar.html', 'تقویم ماهانه', 'calendar'],
     ['ads.html', 'تبلیغات', 'ads'], ['admin.html', 'مدیریت', 'admin']
   ];
   const active = { home: 'home', calendar: 'calendar', ads: 'ads', admin: 'admin' }[page];
@@ -48,12 +50,14 @@ function shell() {
       <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#f0d493" stroke-width="2"/><path d="M30 11a15 15 0 1 0 7 25 17 17 0 1 1-7-25z" fill="#f0d493"/><circle cx="33" cy="16" r="2.2" fill="#f0d493"/></svg>
       <span>نور تایمز<small>NOOR TIMES</small></span></a>
     <nav class="main-nav" aria-label="ناوبری اصلی">${nav.map(([href, label, id]) => `<a href="${href}"${id === active ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
-    <a class="head-cta" href="ads.html#buy">تبلیغ کنید</a>
+    <button class="drawer-toggle" id="drawerBtn" aria-label="باز کردن منو" aria-expanded="false" aria-controls="drawer" onclick="toggleDrawer()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
   </div></header>`;
   $('#foot').innerHTML = `<footer class="site-foot"><div class="wrap"><div class="foot-grid">
-    <div><h3>نور تایمز</h3><p class="tiny">اوقات شرعی اهل سنت با دقت بالا، تقویم ماهانه و سامانه شفاف تبلیغات — طراحی شده برای ایران.</p></div>
+    <div><h3>نور تایمز</h3><p class="tiny">اوقات شرعی اهل سنت با دقت بالا، تقویم ماهانه و سامانه شفاف تبلیغات.</p></div>
     <div><h3>پیوندها</h3><a href="index.html">اوقات امروز</a><a href="calendar.html">تقویم ماهانه</a><a href="ads.html">تبلیغات</a><a href="admin.html">پنل مدیریت</a></div>
-    <div><h3>روش محاسبه</h3><p class="tiny">MWL (فجر ۱۸°، عشاء ۱۷°) • چهار مذهب (شافعی/حنفی/مالکی/حنبی) • منطقه زمانی تهران (UTC+3:30)</p></div>
+    <div><h3>روش محاسبه</h3><p class="tiny">MWL (فجر ۱۸°، عشاء ۱۷°) • چهار مذهب (شافعی/حنفی/مالکی/حنبی) • زمان‌بندی بر اساس منطقه زمانی شهر انتخابی</p></div>
   </div><div class="copy"><span>© ۱۴۰۵ نور تایمز — تمامی حقوق محفوظ است</span><span>طراحی مستقل — بدون استفاده از برند یا دارایی های دیگران</span></div></div></footer>`;
 }
 
@@ -124,6 +128,7 @@ function syncLocationUI(){
   const cf=$('#countryFlag'), cv=$('#countryValue'); if(cf) cf.textContent=cMeta.flag; if(cv) cv.textContent=countryNameFa(state.country);
   const yv=$('#cityValue'); if(yv) yv.textContent=cityNameFa(state.city);
 }
+function currentRender(){ if(page==='home' && typeof renderHome==='function') return renderHome(); if(page==='calendar' && typeof renderCalendar==='function') return renderCalendar(); if(typeof renderHome==='function') return renderHome(); }
 function selectCountry(newCountry){
   if(!newCountry) return;
   state.country=newCountry; localStorage.setItem('noor_country', state.country);
@@ -131,13 +136,13 @@ function selectCountry(newCountry){
   state.city = first ? first.id : state.city;
   localStorage.setItem('noor_city', state.city);
   syncLocationUI(); closePanels();
-  if(typeof renderHome==='function') renderHome();
+  currentRender();
 }
 function selectCity(newCity){
   if(!newCity) return;
   state.city=newCity; localStorage.setItem('noor_city', state.city);
   syncLocationUI(); closePanels();
-  if(typeof renderHome==='function') renderHome();
+  currentRender();
 }
 function nearestCity(lat,lon){
   let best=null, bestD=Infinity;
@@ -201,68 +206,47 @@ function nextKey(times, nowMin, keyList = PRAYER_KEYS) {
   }
   return keyList[0][0]; // wrap to first prayer next day
 }
-function renderTimes(times, nowMin, keyList = KEYS) {
-  const next = nextKey(times, nowMin, keyList);
-  return keyList.map(([k, label]) => `<article class="time-card ${k === next ? 'next' : ''}">
-    <div class="time-label">${label}${k === next ? '<span class="badge">بعدی</span>' : ''}</div>
-    <div class="time-value">${faTime(times[k])}</div></article>`).join('');
+function renderTimes(times, nowMin, keyList = KEYS, opts = {}) {
+  const next = opts.forceNext || nextKey(times, nowMin, PRAYER_KEYS);
+  return `<div class="time-grid" role="list">${keyList.map(([k, label]) => {
+    const isSunrise = k === 'sunrise';
+    const cls = !isSunrise && k === next ? ' next' : isSunrise ? ' sunrise' : '';
+    const badge = (!isSunrise && k === next) ? '<span class="time-next" aria-label="اذان بعدی">بعدی</span>' : '';
+    return `<div class="time-cell${cls}" role="listitem"><div class="time-top"><span class="time-name">${label}</span>${badge}</div><span class="time-val">${faTime(times[k])}</span></div>`;
+  }).join('')}</div>`;
 }
-
-async function loadAd(slot, el) {
-  el.innerHTML = '<span>جایگاه تبلیغاتی — نور تایمز</span>';
-  if (!API) return;
-  try {
-    const r = await fetch(`${API}/v1/ad/${encodeURIComponent(slot)}?city=${encodeURIComponent(state.city)}`);
-    if (!r.ok) return;
-    const ad = await r.json();
-    if (!ad.image) return;
-    el.innerHTML = `<a href="${esc(ad.url)}" target="_blank" rel="noopener sponsored" data-ad="${esc(ad.id)}"><img src="${esc(ad.image)}" alt="${esc(ad.title)}" loading="lazy"></a>`;
-    fetch(`${API}/v1/events`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: ad.id, type: 'impression' }), keepalive: true }).catch(() => {});
-    $('a[data-ad]', el)?.addEventListener('click', () => fetch(`${API}/v1/events`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: ad.id, type: 'click' }), keepalive: true }).catch(() => {}));
-  } catch (_) { /* house ad stays */ }
-}
-
 function clockTick() {
-  const el = $('#liveClock'); if (!el) return;
-  const now = new Date();
-  el.textContent = faNum(new Intl.DateTimeFormat('fa-IR', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(now));
+  const tz = cityTz();
+  const t = new Date();
+  const time = new Intl.DateTimeFormat('fa-IR', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).format(t);
+  const el = $('#liveClock'); if (el) el.textContent = time;
+  const cityLabel = $('#localCityLabel'); if (cityLabel) cityLabel.textContent = `ساعت محلی ${city().fa}`;
 }
-// Drawer menu (RTL — slides from right, dark overlay, closes on overlay click or swipe)
-window.toggleDrawer = () => {
-  state.drawerOpen = !state.drawerOpen;
-  const el = $('#drawer'); const ov = $('#drawerOverlay'); const btn = $('.drawer-toggle');
-  if (state.drawerOpen) { el.classList.add('open'); ov.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
-  else { el.classList.remove('open'); ov.classList.remove('open'); btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
-};
-window.closeDrawer = () => { if (state.drawerOpen) window.toggleDrawer(); };
-// swipe close on drawer: track touch, close if dragged right-to-left (toward right edge in RTL means closing from right)
-let touchStartX = 0;
-$('#drawer')?.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
-$('#drawer')?.addEventListener('touchend', e => {
-  if (!state.drawerOpen) return;
-  const dx = e.changedTouches[0].clientX - touchStartX;
-  if (dx > 60) window.closeDrawer();
-}, {passive:true});
-let homeTimes = null; // cached today's prayer times (minutes-from-midnight, fractional)
 function countdown(times) {
   const el = $('#countdown'); if (!el) return;
+  const tz = cityTz();
   const now = new Date();
-  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(now);
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(now);
   const g = (type) => Number(parts.find(p => p.type === type).value);
   const nowMin = g('hour') * 60 + g('minute');
   const nowSec = g('second');
-  const next = nextKey(times, nowMin, PRAYER_KEYS);
-  const idx = PRAYER_KEYS.findIndex(([k]) => k === next);
-  const targetMin = Math.round(times[next]);
-  let leftSec = Math.round((targetMin - nowMin) * 60 - nowSec); // integer seconds only
-  if (leftSec < 0) leftSec += 86400;
+  let next = nextKey(times, nowMin, PRAYER_KEYS);
+  let label = (PRAYER_KEYS.find(([k])=>k===next)||[])[1] || 'اذان صبح';
+  let targetMin = Math.round(times[next]);
+  let leftSec = Math.round((targetMin - nowMin) * 60 - nowSec);
+  if (leftSec < 0) {
+    const c = city();
+    const tomorrow = new Date(now.getTime() + 86400000);
+    const t2 = computeTimes(c.lat, c.lon, tomorrow, { madhhab: state.madhhab, timeZone: tz });
+    next = 'fajr'; label = 'اذان صبح'; targetMin = Math.round(t2.fajr);
+    const secsToMidnight = (24*3600) - (nowMin*60 + nowSec);
+    leftSec = secsToMidnight + targetMin*60;
+  }
   const hh = String(Math.floor(leftSec / 3600)).padStart(2, '0');
   const mm = String(Math.floor((leftSec % 3600) / 60)).padStart(2, '0');
   const ss = String(leftSec % 60).padStart(2, '0');
-  const nextLabel = PRAYER_KEYS[idx][1] || 'اذان صبح';
-  el.innerHTML = `<span class="muted">تا ${nextLabel}</span><strong dir="ltr">${faNum(hh)}:${faNum(mm)}:${faNum(ss)}</strong>`;
+  el.textContent = `${label}: ${faNum(hh)}:${faNum(mm)}:${faNum(ss)}`;
 }
-
 function madhhabSegment() {
   const m = getMadhhab(state.madhhab);
   const items = listMadhhabs().map(x => {
@@ -275,20 +259,24 @@ function madhhabSegment() {
 function renderHome() {
   validateCity();
   const c = city();
+  const tz = getCityTz(c);
   const now = new Date();
-  homeTimes = computeTimes(c.lat, c.lon, now, { madhhab: state.madhhab });
+  homeTimes = computeTimes(c.lat, c.lon, now, { madhhab: state.madhhab, timeZone: tz });
   const times = homeTimes;
   const tomorrow = new Date(now.getTime() + 86400000);
-  const tomorrowTimes = computeTimes(c.lat, c.lon, tomorrow, { madhhab: state.madhhab });
-  const j = toJalali(now);
-  const parts = new Intl.DateTimeFormat('fa-IR', { timeZone: 'Asia/Tehran', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+  const tomorrowTimes = computeTimes(c.lat, c.lon, tomorrow, { madhhab: state.madhhab, timeZone: tz });
+  const parts = new Intl.DateTimeFormat('fa-IR', { timeZone: tz, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
   const m = getMadhhab(state.madhhab);
-  $('#pageTitle').textContent = `اوقات شرعی اهل سنت ${c.fa}`;
+  const local = localMinutesNow(now, tz);
+  const nowMin = local.total;
+  const pt=$('#pageTitle'); const pc=$('#pageCity');
+  if(pt && pc){ pt.childNodes[0].textContent='اوقات شرعی اهل سنت '; pc.textContent=c.fa; }
+  else if(pt){ pt.textContent = `اوقات شرعی اهل سنت ${c.fa}`; }
+  const cityLabel = $('#localCityLabel'); if (cityLabel) cityLabel.textContent = `ساعت محلی ${c.fa}`;
   $('#todayLine').textContent = `${parts} — وقت محلی ${c.fa}`;
-  $('#todayTimes').innerHTML = renderTimes(times, 0);
-  $('#tomorrowTimes').innerHTML = renderTimes(tomorrowTimes, 0);
-  if ($('#countryTrigger')) { initCountryCitySelects(); }
-  // Madhhab segment
+  $('#todayTimes').innerHTML = renderTimes(times, nowMin);
+  $('#tomorrowTimes').innerHTML = renderTimes(tomorrowTimes, 0, KEYS, { forceNext: 'fajr' });
+  syncLocationUI(); renderCountryList($('#countrySearch')?$('#countrySearch').value:''); renderCityList($('#citySearch')?$('#citySearch').value:'');
   const seg = $('#madhhabSegment');
   if (seg) seg.innerHTML = madhhabSegment();
   $$('.seg-btn', seg).forEach(b => {
@@ -298,17 +286,14 @@ function renderHome() {
       renderHome();
     };
   });
-  // Fiqh basis note
   const basisEl = $('#fiqhBasis');
   if (basisEl) basisEl.innerHTML = `<p class="tiny muted" style="margin-top:10px"><b>بنیاد فقهی (${m.fa}):</b> ${m.basis}</p>`;
-  loadAd('header', $('#adHeader'));
-  loadAd('inline', $('#adInline'));
-  loadAd('inline2', $('#adInline2'));
   clockTick(); countdown(times);
 }
 function renderCalendar() {
   validateCity();
   const c = city();
+  const tz = getCityTz(c);
   const q = new URLSearchParams(location.search);
   const todayJ = toJalali(new Date());
   const y = Number(q.get('y')) || todayJ.year;
@@ -317,8 +302,8 @@ function renderCalendar() {
   if (madhhab !== state.madhhab) { state.madhhab = madhhab; localStorage.setItem('noor_madhhab', madhhab); }
   $('#calTitle').textContent = `اوقات شرعی اهل سنت ${c.fa} — ${MONTHS[mth - 1]} ${faNum(y)}`;
   const m = getMadhhab(state.madhhab);
-  $('#monthNav').innerHTML = MONTHS.map((name, i) => `<a href="?city=${c.id}&y=${y}&m=${i + 1}&madhhab=${madhhab}" class="${i + 1 === mth ? 'active' : ''}">${name}</a>`).join('');
-  cityPicker($('#cityPanel'), renderCalendar);
+  $('#monthNav').innerHTML = MONTHS.map((name, i) => `<a href="?y=${y}&m=${i + 1}&madhhab=${encodeURIComponent(madhhab)}" class="${i + 1 === mth ? 'active' : ''}" aria-current="${i + 1 === mth ? 'true' : 'false'}">${name}</a>`).join('');
+  syncLocationUI(); renderCountryList($('#countrySearch')?$('#countrySearch').value:''); renderCityList($('#citySearch')?$('#citySearch').value:'');
   const seg = $('#madhhabSegment');
   if (seg) {
     seg.innerHTML = madhhabSegment();
@@ -334,14 +319,13 @@ function renderCalendar() {
   if (basisEl) basisEl.innerHTML = `<p class="tiny muted" style="margin-top:10px"><b>بنیاد فقهی (${m.fa}):</b> ${m.basis}</p>`;
   const days = jalaliMonthDays(y, mth);
   const rows = days.map(day => {
-    const t = computeTimes(c.lat, c.lon, day.date, { madhhab: state.madhhab });
+    const t = computeTimes(c.lat, c.lon, day.date, { madhhab: state.madhhab, timeZone: tz });
     const wd = WEEKDAYS[day.date.getUTCDay()];
     return `<tr><td class="day ${wd === 'جمعه' ? 'friday' : ''}">${faNum(day.day)} <span class="tiny muted">${wd}</span></td>
       ${KEYS.map(([k]) => `<td>${faTime(t[k])}</td>`).join('')}</tr>`;
   }).join('');
   $('#calTable').innerHTML = `<div class="table-wrap"><table><thead><tr><th>تاریخ روز</th>${KEYS.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
-  $('#calCity').innerHTML = `<a class="btn ghost" href="index.html?madhhab=${state.madhhab}">بازگشت به اوقات امروز (${c.fa})</a>`;
-  loadAd('header', $('#adHeader'));
+  $('#calCity').innerHTML = `<a class="btn ghost" href="index.html">بازگشت به اوقات امروز (${c.fa})</a>`;
 }
 
 async function api(path, opts = {}) {
@@ -441,7 +425,8 @@ async function renderAdmin() {
 
 function init() {
   shell();
-  if (page === 'home') { setInterval(clockTick, 1000); renderHome(); setInterval(() => renderHome(), 60000); setInterval(() => { if (homeTimes) countdown(homeTimes); }, 1000); }
+  if (page === 'home') { initCountryCitySelects(); renderHome(); loadAd('header', $('#adHeader')); loadAd('inline', $('#adInline')); clockTick(); setInterval(() => { clockTick(); if (homeTimes) countdown(homeTimes); }, 1000); setInterval(() => { if (homeTimes) renderHome(); }, 60000); }
+  if (page === 'calendar') { initCountryCitySelects(); renderCalendar(); loadAd('header', $('#adHeader')); }
   else if (page === 'calendar') renderCalendar();
   else if (page === 'ads') renderAds();
   else if (page === 'admin') renderAdmin();
