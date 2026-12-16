@@ -194,6 +194,55 @@ function initCountryCitySelects() {
   document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closePanels(); });
 }
 
+function nextKey(times, nowMin, keyList = PRAYER_KEYS) {
+  for (let i = 0; i < keyList.length; i++) {
+    const m = Math.round(times[keyList[i][0]]);
+    if (m > nowMin) return keyList[i][0];
+  }
+  return keyList[0][0]; // wrap to first prayer next day
+}
+function renderTimes(times, nowMin, keyList = KEYS) {
+  const next = nextKey(times, nowMin, keyList);
+  return keyList.map(([k, label]) => `<article class="time-card ${k === next ? 'next' : ''}">
+    <div class="time-label">${label}${k === next ? '<span class="badge">بعدی</span>' : ''}</div>
+    <div class="time-value">${faTime(times[k])}</div></article>`).join('');
+}
+
+async function loadAd(slot, el) {
+  el.innerHTML = '<span>جایگاه تبلیغاتی — نور تایمز</span>';
+  if (!API) return;
+  try {
+    const r = await fetch(`${API}/v1/ad/${encodeURIComponent(slot)}?city=${encodeURIComponent(state.city)}`);
+    if (!r.ok) return;
+    const ad = await r.json();
+    if (!ad.image) return;
+    el.innerHTML = `<a href="${esc(ad.url)}" target="_blank" rel="noopener sponsored" data-ad="${esc(ad.id)}"><img src="${esc(ad.image)}" alt="${esc(ad.title)}" loading="lazy"></a>`;
+    fetch(`${API}/v1/events`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: ad.id, type: 'impression' }), keepalive: true }).catch(() => {});
+    $('a[data-ad]', el)?.addEventListener('click', () => fetch(`${API}/v1/events`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: ad.id, type: 'click' }), keepalive: true }).catch(() => {}));
+  } catch (_) { /* house ad stays */ }
+}
+
+function clockTick() {
+  const el = $('#liveClock'); if (!el) return;
+  const now = new Date();
+  el.textContent = faNum(new Intl.DateTimeFormat('fa-IR', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(now));
+}
+// Drawer menu (RTL — slides from right, dark overlay, closes on overlay click or swipe)
+window.toggleDrawer = () => {
+  state.drawerOpen = !state.drawerOpen;
+  const el = $('#drawer'); const ov = $('#drawerOverlay'); const btn = $('.drawer-toggle');
+  if (state.drawerOpen) { el.classList.add('open'); ov.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+  else { el.classList.remove('open'); ov.classList.remove('open'); btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+};
+window.closeDrawer = () => { if (state.drawerOpen) window.toggleDrawer(); };
+// swipe close on drawer: track touch, close if dragged right-to-left (toward right edge in RTL means closing from right)
+let touchStartX = 0;
+$('#drawer')?.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, {passive:true});
+$('#drawer')?.addEventListener('touchend', e => {
+  if (!state.drawerOpen) return;
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  if (dx > 60) window.closeDrawer();
+}, {passive:true});
 let homeTimes = null; // cached today's prayer times (minutes-from-midnight, fractional)
 function countdown(times) {
   const el = $('#countdown'); if (!el) return;
