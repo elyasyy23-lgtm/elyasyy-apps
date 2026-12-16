@@ -73,78 +73,78 @@ export const CITY_BY_COUNTRY = {
 
 export const CITY_DETAILS = {
   // Iran
-  tehran: { fa: 'تهران', lat: 35.6892, lon: 51.3890 },
-  mashhad: { fa: 'مشهد', lat: 36.2972, lon: 59.6067 },
-  isfahan: { fa: 'اصفهان', lat: 32.6572, lon: 51.6771 },
-  karaj: { fa: 'کرج', lat: 35.8320, lon: 50.9924 },
-  tabriz: { fa: 'تبریز', lat: 38.0800, lon: 46.2919 },
-  shiraz: { fa: 'شیراز', lat: 29.5918, lon: 52.5837 },
-  ahvaz: { fa: 'اهواز', lat: 31.3183, lon: 48.6706 },
-  qom: { fa: 'قم', lat: 34.6416, lon: 50.8746 },
-  kermanshah: { fa: 'کرمانشاه', lat: 34.3142, lon: 47.0650 },
-  urmia: { fa: 'ارومیه', lat: 37.5527, lon: 45.0761 },
-  rasht: { fa: 'رشت', lat: 37.2805, lon: 49.5832 },
-  zahedan: { fa: 'زاهدان', lat: 29.4963, lon: 60.8629 },
-  kerman: { fa: 'کرمان', lat: 30.2839, lon: 57.0833 },
-  arake: { fa: 'اراک', lat: 34.0918, lon: 49.6892 },
-  hamadan: { fa: 'همدان', lat: 34.7992, lon: 48.5147 },
-  yazd: { fa: 'یزد', lat: 31.8974, lon: 54.1359 },
-  sanandaj: { fa: 'سنندج', lat: 35.3142, lon: 46.9968 },
-  khorramabad: { fa: 'خرم آباد', lat: 33.4873, lon: 48.3558 },
-  gorgan: { fa: 'گرگان', lat: 36.8444, lon: 54.4389 },
-  sari: { fa: 'ساری', lat: 36.5635, lon: 53.0600 },
-  semnan: { fa: 'سمنان', lat: 35.5729, lon: 53.3960 },
-  bandarabbas: { fa: 'بندرعباس', lat: 27.1832, lon: 56.2779 },
-  zanjan: { fa: 'زنجان', lat: 36.6737, lon: 48.4788 },
-  qazvin: { fa: 'قزوین', lat: 36.2684, lon: 50.0041 },
-  ardabil: { fa: 'اردبیل', lat: 38.2496, lon: 48.2933 },
-  bojnurd: { fa: 'بجنورد', lat: 37.4710, lon: 57.3273 },
-  birjand: { fa: 'بیرجند', lat: 32.8663, lon: 59.2214 },
-  shahrekord: { fa: 'شهرکرد', lat: 32.3258, lon: 50.8653 },
-  yasuj: { fa: 'یاسوج', lat: 30.6683, lon: 51.5876 },
-  bushehr: { fa: 'بوشهر', lat: 28.9234, lon: 50.8365 },
-  ilam: { fa: 'ایلام', lat: 33.6374, lon: 46.4227 },
+  tehran: { fa: 'تهران', lat: 35.6892, lon: 51.3890, tz: 'Asia/Tehran' },
+  mashhad: { fa: 'مشهد', lat: 36.2972, lon: 59.6067, tz: 'Asia/Tehran' },
+  isfahan: { fa: 'اصفهان', lat: 32.6572, lon: 51.6771, tz: 'Asia/Tehran' },
+  karaj: { fa: 'کرج', lat: 35.8320, lon: 50.9924, tz: 'Asia/Tehran' },
+  tabriz: { fa: 'تبریز', lat: 38.0800, lon: 46.2919, tz: 'Asia/Tehran' },
+  shiraz: { fa: 'شیراز', lat: 29.5918, lon: 52.5837, tz: 'Asia/Tehran' },
+  ahvaz: { fa: 'اهواز', lat: 31.3183, lon: 48.6706, tz: 'Asia/Tehran' },
+  qom: { fa: 'قم', lat: 34.6416, lon: 50.8746, tz: 'Asia/Tehran' },
+  kermanshah: { fa: 'کرمانشاه', lat: 34.3142, lon: 47.0650, tz: 'Asia/Tehran' },
+  urmia: { fa: 'ارومیه', lat: 37.5527, lon: 45.0761, tz: 'Asia/Tehran' },
+  rasht: { fa: 'رشت', lat: 37.2805, lon: 49.5832, tz: 'Asia/Tehran' },
+  zahedan: { fa: 'زاهدان', lat: 29.4963, lon: 60.8629, tz: 'Asia/Tehran' },
+  kerman: { fa: 'کرمان', lat: 30.2839, lon: 57.0833, tz: 'Asia/Tehran' },
+  arake: { fa: 'اراک', lat: 34.0918, lon: 49.6892, tz: 'Asia/Tehran' },
+  hamadan: { fa: 'همدان', lat: 34.7992, lon: 48.5147, tz: 'Asia/Tehran' },
+  yazd: { fa: 'یزد', lat: 31.8974, lon: 54.1359, tz: 'Asia/Tehran' },
+  sanandaj: { fa: 'سنندج', lat: 35.3142, lon: 46.9968, tz: 'Asia/Tehran' },
+  khorramabad: { fa: 'خرم آباد', lat: 33.4873, lon: 48.3558, tz: 'Asia/Tehran' },
+  gorgan: { fa: 'گرگان', lat: 36.8444, lon: 54.4389, tz: 'Asia/Tehran' },
+  sari: { fa: 'ساری', lat: 36.5635, lon: 53.0600, tz: 'Asia/Tehran' },
+  semnan: { fa: 'سمنان', lat: 35.5729, lon: 53.3960, tz: 'Asia/Tehran' },
+  bandarabbas: { fa: 'بندرعباس', lat: 27.1832, lon: 56.2779, tz: 'Asia/Tehran' },
+  zanjan: { fa: 'زنجان', lat: 36.6737, lon: 48.4788, tz: 'Asia/Tehran' },
+  qazvin: { fa: 'قزوین', lat: 36.2684, lon: 50.0041, tz: 'Asia/Tehran' },
+  ardabil: { fa: 'اردبیل', lat: 38.2496, lon: 48.2933, tz: 'Asia/Tehran' },
+  bojnurd: { fa: 'بجنورد', lat: 37.4710, lon: 57.3273, tz: 'Asia/Tehran' },
+  birjand: { fa: 'بیرجند', lat: 32.8663, lon: 59.2214, tz: 'Asia/Tehran' },
+  shahrekord: { fa: 'شهرکرد', lat: 32.3258, lon: 50.8653, tz: 'Asia/Tehran' },
+  yasuj: { fa: 'یاسوج', lat: 30.6683, lon: 51.5876, tz: 'Asia/Tehran' },
+  bushehr: { fa: 'بوشهر', lat: 28.9234, lon: 50.8365, tz: 'Asia/Tehran' },
+  ilam: { fa: 'ایلام', lat: 33.6374, lon: 46.4227, tz: 'Asia/Tehran' },
   // Saudi Arabia
-  mecca: { fa: 'مکه', lat: 21.4225, lon: 39.8262 },
-  medina: { fa: 'مدینه', lat: 24.4539, lon: 39.6137 },
-  riyadh: { fa: 'ریاض', lat: 24.7136, lon: 46.6753 },
-  jeddah: { fa: 'جدّه', lat: 21.4858, lon: 39.1925 },
-  dammam: { fa: 'دمام', lat: 26.4356, lon: 50.1031 },
+  mecca: { fa: 'مکه', lat: 21.4225, lon: 39.8262, tz: 'Asia/Riyadh' },
+  medina: { fa: 'مدینه', lat: 24.4539, lon: 39.6137, tz: 'Asia/Riyadh' },
+  riyadh: { fa: 'ریاض', lat: 24.7136, lon: 46.6753, tz: 'Asia/Riyadh' },
+  jeddah: { fa: 'جدّه', lat: 21.4858, lon: 39.1925, tz: 'Asia/Riyadh' },
+  dammam: { fa: 'دمام', lat: 26.4356, lon: 50.1031, tz: 'Asia/Riyadh' },
   // UAE
-  dubai: { fa: 'دبی', lat: 25.2048, lon: 55.2708 },
-  abu_dhabi: { fa: 'ابوظبی', lat: 24.4539, lon: 54.3773 },
-  sharjah: { fa: 'شارجه', lat: 25.3464, lon: 55.4213 },
+  dubai: { fa: 'دبی', lat: 25.2048, lon: 55.2708, tz: 'Asia/Dubai' },
+  abu_dhabi: { fa: 'ابوظبی', lat: 24.4539, lon: 54.3773, tz: 'Asia/Dubai' },
+  sharjah: { fa: 'شارجه', lat: 25.3464, lon: 55.4213, tz: 'Asia/Dubai' },
   // Qatar
-  doha: { fa: 'دوحه', lat: 25.2867, lon: 51.5325 },
+  doha: { fa: 'دوحه', lat: 25.2867, lon: 51.5325, tz: 'Asia/Qatar' },
   // Kuwait
-  kuwait_city: { fa: 'شهر کویت', lat: 29.3759, lon: 47.9774 },
+  kuwait_city: { fa: 'شهر کویت', lat: 29.3759, lon: 47.9774, tz: 'Asia/Kuwait' },
   // Oman
-  muscat: { fa: 'ماسکات', lat: 23.5881, lon: 58.3829 },
-  salalah: { fa: 'صلاله', lat: 17.0180, lon: 54.0930 },
+  muscat: { fa: 'ماسکات', lat: 23.5881, lon: 58.3829, tz: 'Asia/Muscat' },
+  salalah: { fa: 'صلاله', lat: 17.0180, lon: 54.0930, tz: 'Asia/Muscat' },
   // Iraq
-  baghdad: { fa: 'بغداد', lat: 33.3153, lon: 44.3661 },
-  basra: { fa: 'بصرة', lat: 30.5083, lon: 47.7568 },
-  mosul: { fa: 'موصل', lat: 36.3353, lon: 43.1189 },
+  baghdad: { fa: 'بغداد', lat: 33.3153, lon: 44.3661, tz: 'Asia/Baghdad' },
+  basra: { fa: 'بصرة', lat: 30.5083, lon: 47.7568, tz: 'Asia/Baghdad' },
+  mosul: { fa: 'موصل', lat: 36.3353, lon: 43.1189, tz: 'Asia/Baghdad' },
   // Egypt
-  cairo: { fa: 'قاهره', lat: 30.0444, lon: 31.2357 },
-  alexandria: { fa: 'اسکندریه', lat: 31.2001, lon: 29.9187 },
+  cairo: { fa: 'قاهره', lat: 30.0444, lon: 31.2357, tz: 'Africa/Cairo' },
+  alexandria: { fa: 'اسکندریه', lat: 31.2001, lon: 29.9187, tz: 'Africa/Cairo' },
   // Turkey
-  istanbul: { fa: 'استانبول', lat: 41.0082, lon: 28.9784 },
-  ankara: { fa: 'انقره', lat: 39.9334, lon: 32.8597 },
-  izmir: { fa: 'ازمیر', lat: 38.4192, lon: 27.1287 },
+  istanbul: { fa: 'استانبول', lat: 41.0082, lon: 28.9784, tz: 'Europe/Istanbul' },
+  ankara: { fa: 'انقره', lat: 39.9334, lon: 32.8597, tz: 'Europe/Istanbul' },
+  izmir: { fa: 'ازمیر', lat: 38.4192, lon: 27.1287, tz: 'Europe/Istanbul' },
   // Pakistan
-  karachi: { fa: 'کراچی', lat: 24.8607, lon: 67.0011 },
-  lahore: { fa: 'لاهور', lat: 31.5497, lon: 74.3436 },
-  islamabad: { fa: 'اسلام‌آباد', lat: 33.6844, lon: 73.0479 },
+  karachi: { fa: 'کراچی', lat: 24.8607, lon: 67.0011, tz: 'Asia/Karachi' },
+  lahore: { fa: 'لاهور', lat: 31.5497, lon: 74.3436, tz: 'Asia/Karachi' },
+  islamabad: { fa: 'اسلام‌آباد', lat: 33.6844, lon: 73.0479, tz: 'Asia/Karachi' },
   // India
-  delhi: { fa: 'دلی', lat: 28.6139, lon: 77.2090 },
-  mumbai: { fa: 'مومبئی', lat: 19.0760, lon: 72.8777 },
+  delhi: { fa: 'دلی', lat: 28.6139, lon: 77.2090, tz: 'Asia/Kolkata' },
+  mumbai: { fa: 'مومبئی', lat: 19.0760, lon: 72.8777, tz: 'Asia/Kolkata' },
   // Indonesia
-  jakarta: { fa: 'جاکارتا', lat: -6.2088, lon: 106.8456 },
+  jakarta: { fa: 'جاکارتا', lat: -6.2088, lon: 106.8456, tz: 'Asia/Jakarta' },
   // Malaysia
-  kuala_lumpur: { fa: 'کوالالامپور', lat: 3.1390, lon: 101.6869 },
+  kuala_lumpur: { fa: 'کوالالامپور', lat: 3.1390, lon: 101.6869, tz: 'Asia/Kuala_Lumpur' },
   // Bangladesh
-  dhaka: { fa: 'داکا', lat: 23.8103, lon: 90.4125 },
+  dhaka: { fa: 'داکا', lat: 23.8103, lon: 90.4125, tz: 'Asia/Dhaka' },
 };
 
 export function listCountries() { return COUNTRIES; }
@@ -223,6 +223,42 @@ export const MADHHABS = {
 export const ASR_SCHOOL_TO_MADHHAB = { shafii: 'shafii', hanafi: 'hanafi' };
 
 // result: local minutes from midnight (Asia/Tehran, UTC+3:30, no DST).
+export function tzOffsetMinutes(date, timeZone = 'Asia/Tehran') {
+  try {
+    const dtf = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'shortOffset', hour:'2-digit', minute:'2-digit', hourCycle:'h23' });
+    const tzName = (dtf.formatToParts(date).find(p => p.type === 'timeZoneName') || {}).value || 'GMT';
+    const m = tzName.match(/GMT([+-])(\d{1,2})(?::?(\d{2}))?/);
+    if (!m) return 210;
+    const sign = m[1] === '-' ? -1 : 1;
+    return sign * (Number(m[2]) * 60 + Number(m[3] || 0));
+  } catch (_) { return 210; }
+}
+
+export function getCityTz(cityOrId) {
+  const c = typeof cityOrId === 'string' ? (CITY_DETAILS[cityOrId] || findCity(cityOrId)) : cityOrId;
+  return (c && c.tz) || 'Asia/Tehran';
+}
+
+export function localMinutesNow(date = new Date(), timeZone = 'Asia/Tehran') {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(date);
+  const g = (type) => Number((parts.find(p => p.type === type) || {}).value || 0);
+  return { h: g('hour'), m: g('minute'), s: g('second'), total: g('hour') * 60 + g('minute') + g('second') / 60 };
+}
+
+export function localDateParts(date = new Date(), timeZone = 'Asia/Tehran') {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23' }).formatToParts(date);
+  const g = (type) => Number((parts.find(p => p.type === type) || {}).value || 0);
+  return { year:g('year'), month:g('month'), day:g('day'), hour:g('hour'), minute:g('minute'), second:g('second') };
+}
+
+export function localNoonDate(date = new Date(), timeZone = 'Asia/Tehran') {
+  const p = localDateParts(date, timeZone);
+  // noon UTC then shifted by tz offset to represent local noon anchor
+  const approx = new Date(Date.UTC(p.year, p.month - 1, p.day, 12, 0, 0));
+  const off = tzOffsetMinutes(approx, timeZone);
+  return new Date(Date.UTC(p.year, p.month - 1, p.day, 12, 0, 0) - off * 60000);
+}
+
 export function computeTimes(lat, lon, date, opts = {}) {
   const madhhabId = opts.madhhab || ASR_SCHOOL_TO_MADHHAB[opts.asrSchool] || 'shafii';
   const m = MADHHABS[madhhabId] || MADHHABS.shafi;
@@ -231,7 +267,8 @@ export function computeTimes(lat, lon, date, opts = {}) {
   const ishaAngle = opts.ishaAngle ?? m.ishaAngle;
   const maghribAngle = opts.maghribAngle ?? 2.6;
   const asrFactor = opts.asrFactor ?? m.asrFactor;
-  const tz = 210;
+  const timeZone = opts.timeZone || 'Asia/Tehran';
+  const tz = typeof opts.tzMinutes === 'number' ? opts.tzMinutes : tzOffsetMinutes(date, timeZone);
 
   const local = new Date(date.getTime() + tz * 60000);
   const y = local.getUTCFullYear(), month = local.getUTCMonth() + 1, d = local.getUTCDate();
@@ -269,7 +306,9 @@ export function computeTimes(lat, lon, date, opts = {}) {
     madhhab: madhhabId,
     asrFactor,
     dhuhrEndShadow: m.dhuhrEndShadow,
-    basis: m.basis
+    basis: m.basis,
+    timeZone,
+    tzMinutes: tz
   };
 }
 
