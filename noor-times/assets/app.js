@@ -35,6 +35,55 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 // Display keys (includes sunrise for the time grid).
 const KEYS = [['fajr', 'اذان صبح'], ['sunrise', 'طلوع آفتاب'], ['dhuhr', 'اذان ظهر'], ['asr', 'اذان عصر'], ['maghrib', 'اذان مغرب'], ['isha', 'اذان عشاء']];
 const PRAYER_KEYS = [['fajr', 'اذان صبح'], ['dhuhr', 'اذان ظهر'], ['asr', 'اذان عصر'], ['maghrib', 'اذان مغرب'], ['isha', 'اذان عشاء']];
+
+function nextKey(times, nowMin, keyList = PRAYER_KEYS) {
+  for (const [k] of keyList) { if (times[k] > nowMin) return k; }
+  return 'fajr';
+}
+
+function renderTimes(times, nowMin, keyList = KEYS, opts = {}) {
+  const next = opts.forceNext || nextKey(times, nowMin, PRAYER_KEYS);
+  return `<div class="times">${keyList.map(([k, label]) => {
+    const active = k === next ? ' class="next"' : '';
+    return `<div class="row${active ? ' next' : ''}"><span class="r-name">${label}${k === next ? ' <span class="pill-next">بعدی</span>' : ''}</span><span class="r-time">${faTime(times[k])}</span></div>`;
+  }).join('')}</div>`;
+}
+
+function clockTick() {
+  const el = $('#liveClock'); if (!el) return;
+  const tz = cityTz();
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false }).formatToParts(new Date());
+  const g = t => parts.find(p=>p.type===t)?.value || '00';
+  el.textContent = `${faNum(g('hour'))}:${faNum(g('minute'))}:${faNum(g('second'))}`;
+}
+
+function countdown(times) {
+  const el = $('#countdown'); if (!el) return;
+  const now = new Date();
+  const local = localMinutesNow(now, cityTz());
+  const nowMin = local.total;
+  const labels = Object.fromEntries(PRAYER_KEYS);
+  let next = nextKey(times, nowMin, PRAYER_KEYS);
+  let diff = times[next] - nowMin;
+  let label = labels[next];
+  if (diff < 0) {
+    const tomorrow = new Date(now.getTime() + 86400000);
+    const t2 = computeTimes(city().lat, city().lon, tomorrow, { madhhab: state.madhhab, timeZone: cityTz() });
+    diff = (1440 - nowMin) + t2.fajr;
+    label = 'اذان صبح فردا';
+  }
+  const totalSec = Math.max(0, Math.round(diff * 60));
+  const hh = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+  const mm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+  const ss = String(totalSec % 60).padStart(2, '0');
+  el.textContent = `مانده تا ${label}: ${faNum(hh)}:${faNum(mm)}:${faNum(ss)}`;
+}
+
+function currentRender() {
+  if (page === 'home' && typeof renderHome === 'function') return renderHome();
+  if (page === 'calendar' && typeof renderCalendar === 'function') return renderCalendar();
+}
+
 // Prayer keys for countdown (skips sunrise — not a salah with adhan).
 
 function shell() {
