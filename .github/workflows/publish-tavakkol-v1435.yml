@@ -1,0 +1,38 @@
+name: Publish Tavakkol v1.4.35
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download and verify the exact released APK
+        run: |
+          set -euo pipefail
+          curl -fsSL -o Tavakkol-release.apk "https://github.com/elyasyy23-lgtm/FocusBlocker/releases/download/v1.4.35/Tavakkol-release.apk"
+          echo "411b73f4c91c4bc0fe68fea4beb04bdd512a73007717f8099bab8e05f68c4680  Tavakkol-release.apk" | sha256sum -c -
+
+      - name: Restore updated page and version files from verified blobs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/elyasyy23-lgtm/elyasyy-apps/git/blobs/506c24d966b696d607c7f97653a9760463d88cf0 -q .content | base64 -d > tavakkol.html
+          gh api repos/elyasyy23-lgtm/elyasyy-apps/git/blobs/6f19b66f2f7d1a89d7355b62b0fbe5d458c3a47c -q .content | base64 -d > version.json
+          cp version.json FocusBlocker/version.json
+          grep -c "1.4.35" tavakkol.html version.json
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tavakkol.html version.json FocusBlocker/version.json Tavakkol-release.apk
+          git commit -m "Publish Tavakkol v1.4.35 (build 43) on the hub"
+          git push
